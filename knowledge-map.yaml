@@ -167,6 +167,11 @@ lessons:
     group: performance
     tags: [ performance, observability, tier-3-production-data ]
     sidebar_position: 1
+  capacity-and-saturation.md:
+    title: "Capacity & Saturation"
+    group: performance
+    tags: [ performance, tier-3-production-data ]
+    sidebar_position: 2
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage
