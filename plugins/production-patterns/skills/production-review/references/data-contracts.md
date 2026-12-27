@@ -11,7 +11,8 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) · **data contracts** (this file) ·
 [stream processing](stream-processing.md) ·
-[versioned metrics](versioned-metrics.md) · [data quality checks](data-quality-checks.md)
+[versioned metrics](versioned-metrics.md) · [data quality checks](data-quality-checks.md) ·
+[deletion across copies](deletion-across-copies.md)
 
 Related: [event schema evolution](event-schema-evolution.md) covers keeping a stored event history
 readable; [API contracts](api-contracts.md) covers request/response breakage. This lesson is about

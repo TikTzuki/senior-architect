@@ -151,6 +151,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, observability, tier-3-production-data ]
     sidebar_position: 10
+  deletion-across-copies.md:
+    title: Deletion Across Copies
+    group: data-architecture
+    tags: [ data-architecture, security, tier-3-production-data ]
+    sidebar_position: 11
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

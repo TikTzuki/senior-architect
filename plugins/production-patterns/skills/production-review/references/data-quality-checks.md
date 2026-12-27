@@ -11,7 +11,8 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) · [data contracts](data-contracts.md) ·
 [stream processing](stream-processing.md) · [versioned metrics](versioned-metrics.md) ·
-**data quality checks** (this file)
+**data quality checks** (this file) ·
+[deletion across copies](deletion-across-copies.md)
 
 Where the publication gate sits, and the reconciliation it runs, are in
 [analytics pipeline correctness](analytics-pipeline-correctness.md#make-correctness-part-of-success).
