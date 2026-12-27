@@ -12,9 +12,11 @@ on:
   push:
     branches: [ main ]
     paths:
-      # Only what the site publishes: the lessons, and the manifest that titles and tags them.
+      # Only what the site publishes: the lessons, the manifest that titles and tags them, and
+      # the Vietnamese translations (TikTzuki's sync-knowledge.mjs copies all three).
       - 'plugins/production-patterns/skills/production-review/references/**'
       - 'knowledge-map.yaml'
+      - 'i18n/vi/production-patterns/**'
   workflow_dispatch:
 
 permissions: {}   # this job needs nothing from this repo; the App token does the work
