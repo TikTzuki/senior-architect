@@ -9,7 +9,7 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [raw data landing zone](raw-data-landing-zone.md) ·
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) ·
-[data contracts](data-contracts.md)
+[data contracts](data-contracts.md) · [stream processing](stream-processing.md)
 
 ## Contents
 

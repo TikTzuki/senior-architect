@@ -136,6 +136,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, api-design, tier-3-production-data ]
     sidebar_position: 7
+  stream-processing.md:
+    title: Stream Processing
+    group: data-architecture
+    tags: [ data-architecture, messaging, tier-3-production-data ]
+    sidebar_position: 8
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage
