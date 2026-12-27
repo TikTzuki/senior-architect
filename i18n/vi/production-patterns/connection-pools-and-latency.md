@@ -1,5 +1,5 @@
 ---
-source_sha256: ef3f35f7a6f5661e4bdd3e723a7c5c126599ec79060dcb0f0d02f98c15bf3976
+source_sha256: b08342b058ffebd0954a4fa8732608571d32c3c8481fe8b16cef06925aaddd42
 ---
 
 # Connection pool
@@ -91,7 +91,13 @@ replication.
 - **Tách pool theo workload.** Cho báo cáo và background job một pool nhỏ riêng để một query phân tích
   chậm không bỏ đói traffic request — xem
   [circuit-breakers-and-bulkheads](circuit-breakers-and-bulkheads.md).
-- **Đặt timeout khi lấy connection.** Thất bại nhanh khi pool cạn tốt hơn để mọi request treo.
+- **Đặt timeout khi lấy connection.** Thất bại nhanh khi pool cạn tốt hơn để mọi request treo. Tăng
+  timeout này không thêm chút capacity nào; xem
+  [capacity & saturation](capacity-and-saturation.md#what-sets-the-ceiling).
+- **Tính ngân sách cho thời điểm tệ nhất.** Định cỡ cho số pod ở mức tối đa của autoscaler cộng thêm
+  phần surge khi deploy, không phải số pod hôm nay. Trong 120 slot, giả sử 40 dành cho job, các service
+  khác và admin, còn lại 80. Bốn pod mỗi pod 16 dùng 64. Sáu pod ở giới hạn của autoscaler cần 96, và
+  hai pod surge trong lúc deploy ở quy mô đó đưa con số lên 128.
 
 ## Cạn pool là một chuỗi sụp đổ dây chuyền
 
@@ -112,6 +118,13 @@ mạng** — đây là cùng quy tắc với [lock-contention](lock-contention.m
 ra. Thứ hai, **health check không nên phụ thuộc vào cùng pool với traffic request**, nếu không một pool
 bão hòa sẽ kéo sập cả những instance khỏe mạnh.
 
+Phân biệt **leak** (connection không bao giờ được trả lại, nên slot đó mất cho tới khi restart) với
+**giữ lâu** (có trả lại, nhưng bị giữ xuyên qua việc chậm không liên quan tới database, như một lời gọi
+HTTP bên trong method có transaction). Leak detection chỉ log một stack trace khi thời gian giữ vượt
+ngưỡng. Nó không thu hồi connection và không hủy gì cả. Timer đo thời gian lấy connection của pool
+thường chỉ ghi lại những lần lấy thành công, nên các percentile của nó trông tốt lên đúng lúc những lần
+chờ lâu nhất biến thành timeout. Hãy đọc nó cùng với bộ đếm timeout.
+
 Vì sao một query nhanh vẫn có thể làm nên một endpoint chậm nằm ở [round trip của query](query-round-trips.md).
 
 ## Checklist review
@@ -121,13 +134,18 @@ Vì sao một query nhanh vẫn có thể làm nên một endpoint chậm nằm 
 - [ ] Dùng connection proxy ở nơi có nhiều instance hoặc serverless function kết nối
 - [ ] Background job và báo cáo dùng pool tách biệt với traffic request
 - [ ] Việc lấy connection có timeout; khi cạn pool thì thất bại nhanh thay vì treo
+- [ ] Ngân sách connection vẫn đủ ở mức tối đa của autoscaler cộng surge khi deploy, job và slot admin
+- [ ] Percentile thời gian lấy connection được đọc cùng với số lần timeout khi lấy connection
 - [ ] Health check không dùng pool của request
 - [ ] Không có connection nào của pool bị giữ xuyên qua một lời gọi HTTP, một lần publish lên queue, hay một lệnh sleep
 
 ---
 
 *Bản dịch tiếng Việt của bài học cùng tên. Tổng hợp từ series Database Internals của TechCraft, các phần
-P18–P20 ([collection](https://www.patreon.com/collection/2115129)) và Backend Internals phần P5. Cách nhìn
-"database không scale theo số connection" và kết quả pool nhỏ hơn thì nhanh hơn là
-của TechCraft; cấu trúc review và checklist là của repository
-này.*
+P18–P20 ([collection](https://www.patreon.com/collection/2115129)), Backend Internals phần P5, và
+Database Optimization phần P8 ([collection](https://www.patreon.com/collection/2555584)) cho ngân sách
+connection theo autoscale và surge khi deploy, phân biệt leak với giữ lâu, việc leak detection chỉ log,
+và timer chỉ đo những lần lấy thành công (các code sample của phần này là ảnh và chưa được đọc). Cách nhìn
+"database không scale theo số connection" và kết quả pool nhỏ hơn thì nhanh hơn là của TechCraft; cấu
+trúc review và checklist là của repository này. Phần latency của round trip đã chuyển sang
+[round trip của query](query-round-trips.md).*
