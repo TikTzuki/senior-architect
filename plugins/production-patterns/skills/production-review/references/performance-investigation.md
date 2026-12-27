@@ -9,7 +9,7 @@ Part of the performance set: **performance investigation** (this file) ·
 [capacity and saturation](capacity-and-saturation.md) · [load testing](load-testing.md) ·
 [query observability](query-observability.md). Related:
 [network and latency](network-and-latency.md) for fan-out and tail amplification,
-[connection pools and latency](connection-pools-and-latency.md) for what sits between a query and a
+[query round trips](query-round-trips.md) for what sits between a query and a
 response, [timeouts and retries](timeouts-and-retries.md) for deadlines.
 
 ## Contents
@@ -66,7 +66,7 @@ endpoint's latency. See [network and latency](network-and-latency.md).
 acquisition, the network round trip, execution, fetching rows and building objects. Separate them:
 the pool's acquire-time metric, server-side execution from `pg_stat_statements` or the slow log,
 and the rest is transfer and hydration. The breakdown is in
-[connection pools and latency](connection-pools-and-latency.md#where-the-other-290-ms-went).
+[query round trips](query-round-trips.md#where-the-other-290-ms-went).
 
 **3. Concluding from a sample.** One slow trace, or a pool gauge reading `pending = 0` at the moment
 someone looked, says little about the incident. Use time series covering the incident window,

@@ -6,6 +6,7 @@ part; log-based capture promises it at the cost of a log that someone must keep 
 
 Part of the data-architecture set: [analytics on the production database](analytics-on-production-database.md) ·
 [analytics pipeline correctness](analytics-pipeline-correctness.md) ·
+[analytics semantics](analytics-semantics.md) ·
 **change data capture** (this file) · [raw data landing zone](raw-data-landing-zone.md) ·
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) ·

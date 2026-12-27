@@ -1,4 +1,4 @@
-# Locks, Deadlocks & Long Transactions
+# Locks & Long Transactions
 
 **Rule: a transaction holds its locks until it commits, so the only reliable way to reduce
 contention is to make transactions short.** Never wait on the network inside one.
@@ -8,7 +8,6 @@ contention is to make transactions short.** Never wait on the network inside one
 - [The anti-pattern](#the-anti-pattern)
 - [Why development hides it](#why-development-hides-it)
 - [How it fails in production](#how-it-fails-in-production)
-- [Deadlock: always the same cause](#deadlock-always-the-same-cause)
 - [Keeping transactions short](#keeping-transactions-short)
 - [Idle in transaction, and why it is worse than it looks](#idle-in-transaction-and-why-it-is-worse-than-it-looks)
 - [Diagnosing](#diagnosing)
@@ -52,7 +51,8 @@ hundred it is an outage. There is no gentle warning in between.
   connection while it waits. The pool drains, and requests that never touch the contended row
   start failing to get a connection at all. The reported symptom is "database down"; the cause is
   one slow lock holder.
-- **Deadlock under load.** Two orderings that never met in testing meet under concurrency.
+- **Deadlock under load.** Two orderings that never met in testing meet under concurrency; see
+  [deadlocks](deadlocks.md).
 - **A blocked query looks like a slow query.** Time in a lock wait is wall-clock time, so it lands
   in your slow-query log looking like a performance problem. Teams add indexes and rewrite SQL for
   days without touching the cause.
@@ -60,47 +60,6 @@ hundred it is an outage. There is no gentle warning in between.
   current holder — and every subsequent reader queues behind the `ALTER`, because lock requests do
   not overtake each other. One long transaction plus one migration takes down all reads on the
   table.
-
-## Deadlock is not a bug
-
-Worth stating plainly, because teams treat a deadlock as a defect to eliminate: **a deadlock is the
-price of concurrency, and the database resolving it is correct behaviour.** The engine detects the
-cycle and kills one transaction precisely so the other can proceed — without that, both would wait
-forever.
-
-So the goal is not zero deadlocks. It is (a) reduce their frequency by ordering lock acquisition,
-and (b) **always retry the victim**, because the database has already rolled it back cleanly. Code
-that surfaces `40P01` to the user as an error is treating a survivable event as a failure.
-
-## Deadlock: always the same cause
-
-Two transactions acquire the same locks in opposite orders:
-
-```
-T1: lock account A ──▶ wants B
-T2: lock account B ──▶ wants A     both wait forever; the database kills one
-```
-
-Every deadlock is this, however it is dressed up. The fix is correspondingly simple:
-
-**Acquire locks in a consistent, globally defined order.** For a transfer between accounts, lock
-the lower ID first regardless of which is sender:
-
-```python
-first, second = sorted([from_id, to_id])
-db.execute("SELECT ... FROM accounts WHERE id IN (?,?) ORDER BY id FOR UPDATE", first, second)
-```
-
-Sources of accidental inconsistent ordering worth checking in review:
-
-- A multi-row `UPDATE ... WHERE id IN (...)` — row order follows the plan, not your list. Add
-  `ORDER BY` to a preceding `SELECT ... FOR UPDATE` to pin it.
-- Foreign keys taking locks on the parent row you did not mention.
-- A trigger touching a second table you did not know about.
-- Two code paths that update the same pair of tables in opposite order.
-
-Deadlocks cannot be eliminated entirely, so **retry on `40P01` regardless** — the database has
-already rolled one transaction back, and re-running it usually succeeds.
 
 ## Keeping transactions short
 
@@ -189,8 +148,6 @@ index; see [query observability](query-observability.md).
 ## Review checklist
 
 - [ ] No HTTP call, queue publish, file upload, sleep, or user interaction inside a transaction
-- [ ] Multi-row locks are acquired in a deterministic order (sorted key, explicit `ORDER BY`)
-- [ ] Deadlocks (`40P01`) are retried with the full transaction re-run
 - [ ] `lock_timeout` and `statement_timeout` are set; `idle_in_transaction_session_timeout` too
 - [ ] Bulk updates are batched, committing between chunks
 - [ ] Queue publishes happen after commit, or via an outbox
@@ -207,6 +164,5 @@ Internals series, parts P6, P9 and P17
 series, part P7 ([collection](https://www.patreon.com/collection/2555584)): lock wait versus work,
 transaction age versus query age for a backfill, `EXPLAIN ANALYZE` including lock wait and taking
 real locks, the cost of polling `pg_blocking_pids()`, and `SKIP LOCKED` being wrong when every row
-counts. That post's SQL and plans are code blocks or images that were not read. The "deadlock is the price of
-concurrency, not a bug" framing comes from Database Internals; MVCC bloat and vacuum are expanded in
+counts. That post's SQL and plans are code blocks or images that were not read. MVCC bloat and vacuum are expanded in
 [storage-engines](storage-engines.md). The diagnostics and checklist are this repository's.*

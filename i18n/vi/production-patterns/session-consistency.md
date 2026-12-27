@@ -1,5 +1,5 @@
 ---
-source_sha256: 3c25839f3a2af74c39bf8d7ebd1446b01c603a1b23ac43d022267e04c1e39ffc
+source_sha256: 2a4a69b4980b18bbf6cbe8e332b10d780c7812d4c920aea4abb73dfc1d1165dc
 ---
 
 # Session consistency: Read-your-writes, Monotonic reads & thứ tự nhân quả
@@ -11,7 +11,8 @@ bất kỳ — chẳng cam kết cái nào cả.
 Thuộc nhóm storage: [storage engine](storage-engines.md) ·
 [index & query plan](indexes-and-query-plans.md) ·
 [replication & sharding](replication-and-sharding.md) · [bố trí replica & quorum](replica-placement-and-quorums.md) · **session consistency** (trang này) ·
-[connection pool & độ trễ](connection-pools-and-latency.md)
+[connection pool](connection-pools-and-latency.md) ·
+[round trip của query](query-round-trips.md)
 
 ## Mục lục
 

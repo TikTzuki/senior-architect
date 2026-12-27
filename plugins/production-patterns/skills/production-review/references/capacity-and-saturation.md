@@ -9,7 +9,7 @@ Part of the performance set: [performance investigation](performance-investigati
 [query observability](query-observability.md). Related:
 [server concurrency model](server-concurrency-model.md) for bounded queues,
 [rate limiting](rate-limiting.md#rate-limiting-is-not-load-shedding) for load shedding,
-[connection pools and latency](connection-pools-and-latency.md#bigger-pools-make-it-worse).
+[connection pools](connection-pools-and-latency.md#bigger-pools-make-it-worse).
 
 ## Contents
 
@@ -81,7 +81,7 @@ mean hold time:
 | 48 | 60 ms | 800/s | fits on the same connections |
 
 Shortening hold time is usually the cheaper fix; see
-[connection pools and latency](connection-pools-and-latency.md). A longer acquire timeout adds no
+[connection pools](connection-pools-and-latency.md). A longer acquire timeout adds no
 capacity; it only keeps threads waiting longer and fills the queues above the pool sooner.
 
 The law also checks dashboards: 800 completions/s at a mean of 250 ms means about 200 in flight, so a

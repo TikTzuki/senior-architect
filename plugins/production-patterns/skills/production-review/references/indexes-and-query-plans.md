@@ -5,7 +5,8 @@ because the table is small, not because the plan is good.
 
 Part of the storage set: [storage engines](storage-engines.md) ·
 **indexes & query plans** (this file) · [replication & sharding](replication-and-sharding.md) · [replica placement & quorums](replica-placement-and-quorums.md) ·
-[session consistency](session-consistency.md) · [connection pools & latency](connection-pools-and-latency.md)
+[session consistency](session-consistency.md) · [connection pools](connection-pools-and-latency.md) ·
+[query round trips](query-round-trips.md)
 
 ## Contents
 
@@ -168,7 +169,7 @@ The reason it hurts more than it looks: the cost is **round trips**, not query c
 query is properly indexed and genuinely fast — the defect is the *count*, multiplied by network
 latency. That multiplier is a deployment property, so the same code is fine on localhost and
 catastrophic across availability zones. See
-[connection-pools-and-latency](connection-pools-and-latency.md).
+[query round trips](query-round-trips.md).
 
 ## Reading EXPLAIN
 

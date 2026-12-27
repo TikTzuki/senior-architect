@@ -1,13 +1,13 @@
-# Site metadata for the 63 production-pattern lessons.
+# Site metadata for the 66 production-pattern lessons.
 #
 # Read by TikTzuki/scripts/sync-knowledge.sh, which INJECTS this as Docusaurus front
 # matter into its copy of each lesson at build time. The lesson files themselves stay
 # clean plain markdown with no front matter, because:
 #
-#   - production-review/SKILL.md links all 63 by RELATIVE path and the plugin resolves
+#   - production-review/SKILL.md links all 66 by RELATIVE path and the plugin resolves
 #     them through ${CLAUDE_PLUGIN_ROOT}; the files' content and location are load-bearing
 #     for anyone who installs from the marketplace.
-#   - 522 distinct links run between these files, 135 of them crossing a set boundary,
+#   - 563 distinct links run between these files, 138 of them crossing a set boundary,
 #     so the "sets" are a graph, not a folder structure. They are tags, not directories.
 #
 # `group` drives the sidebar sub-grouping built in TikTzuki/tik_space/sidebars.ts, so the
@@ -83,25 +83,35 @@ lessons:
     tags: [ storage, distributed-systems, tier-2-distributed ]
     sidebar_position: 3
   connection-pools-and-latency.md:
-    title: "Connection Pools & Latency"
+    title: Connection Pools
     group: storage
     tags: [ storage, tier-1-foundations ]
     sidebar_position: 4
-  lock-contention.md:
-    title: "Locks, Deadlocks & Long Transactions"
+  query-round-trips.md:
+    title: Query Round Trips
     group: storage
     tags: [ storage, tier-1-foundations ]
     sidebar_position: 5
+  lock-contention.md:
+    title: "Locks & Long Transactions"
+    group: storage
+    tags: [ storage, tier-1-foundations ]
+    sidebar_position: 6
+  deadlocks.md:
+    title: Deadlocks
+    group: storage
+    tags: [ storage, tier-1-foundations ]
+    sidebar_position: 7
   indexes-and-query-plans.md:
     title: "Indexes & Query Plans"
     group: storage
     tags: [ storage, tier-1-foundations ]
-    sidebar_position: 6
+    sidebar_position: 8
   schema-migrations.md:
     title: Schema Migrations Under Load
     group: storage
     tags: [ storage, tier-3-production-data ]
-    sidebar_position: 7
+    sidebar_position: 9
   analytics-on-production-database.md:
     title: Analytics on the Production Database
     group: data-architecture
@@ -112,56 +122,61 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, tier-3-production-data ]
     sidebar_position: 2
+  analytics-semantics.md:
+    title: Analytics Semantics
+    group: data-architecture
+    tags: [ data-architecture, tier-3-production-data ]
+    sidebar_position: 3
   change-data-capture.md:
     title: Change Data Capture
     group: data-architecture
     tags: [ data-architecture, storage, tier-3-production-data ]
-    sidebar_position: 3
+    sidebar_position: 4
   raw-data-landing-zone.md:
     title: Raw Data Landing Zone
     group: data-architecture
     tags: [ data-architecture, security, tier-3-production-data ]
-    sidebar_position: 4
+    sidebar_position: 5
   tables-on-object-storage.md:
     title: Tables on Object Storage
     group: data-architecture
     tags: [ data-architecture, storage, tier-3-production-data ]
-    sidebar_position: 5
+    sidebar_position: 6
   federated-data-access.md:
     title: Federated Data Access
     group: data-architecture
     tags: [ data-architecture, distributed-systems, tier-3-production-data ]
-    sidebar_position: 6
+    sidebar_position: 7
   data-contracts.md:
     title: Data Contracts
     group: data-architecture
     tags: [ data-architecture, api-design, tier-3-production-data ]
-    sidebar_position: 7
+    sidebar_position: 8
   stream-processing.md:
     title: Stream Processing
     group: data-architecture
     tags: [ data-architecture, messaging, tier-3-production-data ]
-    sidebar_position: 8
+    sidebar_position: 9
   versioned-metrics.md:
     title: Versioned Metrics
     group: data-architecture
     tags: [ data-architecture, data-modeling, tier-3-production-data ]
-    sidebar_position: 9
+    sidebar_position: 10
   data-quality-checks.md:
     title: Data Quality Checks
     group: data-architecture
     tags: [ data-architecture, observability, tier-3-production-data ]
-    sidebar_position: 10
+    sidebar_position: 11
   deletion-across-copies.md:
     title: Deletion Across Copies
     group: data-architecture
     tags: [ data-architecture, security, tier-3-production-data ]
-    sidebar_position: 11
+    sidebar_position: 12
   ml-training-data.md:
     title: ML Training Data
     group: data-architecture
     tags: [ data-architecture, data-modeling, tier-3-production-data ]
-    sidebar_position: 12
+    sidebar_position: 13
   performance-investigation.md:
     title: Performance Investigation
     group: performance
@@ -186,7 +201,7 @@ lessons:
     title: "Replica Placement & Quorums"
     group: storage
     tags: [ storage, distributed-systems, tier-2-distributed ]
-    sidebar_position: 8
+    sidebar_position: 10
   transaction-isolation.md:
     title: Transaction Isolation
     group: transactions

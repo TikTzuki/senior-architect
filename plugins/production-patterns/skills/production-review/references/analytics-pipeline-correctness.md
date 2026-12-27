@@ -5,7 +5,7 @@ moved and no step crashed. It says nothing about whether rows were doubled, drop
 the wrong day, or summed at the wrong grain, and those are the failures that reach a finance report.
 
 Part of the data-architecture set: [analytics on the production database](analytics-on-production-database.md) ·
-**analytics pipeline correctness** (this file) · [change data capture](change-data-capture.md) ·
+**analytics pipeline correctness** (this file) · [analytics semantics](analytics-semantics.md) · [change data capture](change-data-capture.md) ·
 [raw data landing zone](raw-data-landing-zone.md) ·
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) ·
@@ -47,8 +47,6 @@ and wrote a non-zero number of rows. Nothing checks whether the number it wrote 
   CDC connector restarts, the job is retried, a backfill re-runs last week.
 - **Everything happens in one day and one time zone.** No test row is created at 23:58 and
   loaded at 00:20, so load time and business time never disagree.
-- **There is one consumer.** The person who wrote the query is the person who reads the result,
-  so the definition of "revenue" is never contested.
 
 ## Ways a green pipeline produces a wrong number
 
@@ -94,38 +92,15 @@ arrives in September for an August order must not silently change August's publi
 it in the period it took effect, and change a closed period only through an explicit, recorded
 adjustment, so last month's report reads the same when it is re-run.
 
-**5. Dimensions overwritten in place.** Facts are attributed through dimensions: customer region,
-merchant tier, product category. If the dimension table is updated in place (type 1 in the usual
-slowly-changing-dimension terms), moving a customer from the North region to the South
-re-attributes all of that customer's past revenue to the South, and last year's regional report
-changes without a single fact changing. Dimensions used for historical attribution must be
-versioned with validity periods (type 2), and facts joined to the version valid at the fact's
-business time. Overwriting is right only for corrections with no analytical history, such as a
-mistyped name.
-
-**6. Deletes that never arrive.** A pipeline that loads from periodic snapshots or from
+**5. Deletes that never arrive.** A pipeline that loads from periodic snapshots or from
 `updated_at > :last_run` never sees a hard-deleted row, so the warehouse keeps counting it. A
 soft-delete flag that the downstream query ignores has the same effect. Capture deletes from the
 log or as tombstones, and treat deletion and erasure as data the pipeline must carry. See
 [data-retention-and-history](data-retention-and-history.md).
 
-**7. Meaning lost in a row change.** CDC records that `status` became `CANCELLED`, not *why*:
-a fraud rejection, a duplicate order merged into another, and an authorization that expired
-before capture each count differently against gross and net revenue. If a report depends on the
-reason, the reason must be a column or a domain event the producer owns, not something
-reverse-engineered from row diffs downstream; see [change-data-capture](change-data-capture.md).
-
-**8. One name, several definitions.** When every team computes "revenue" from raw tables, each
-picks its own filter, time basis and refund window. Two dashboards disagree, both queries are
-"correct", and the organization argues about numbers instead of acting. A metric used for
-decisions needs one owned definition that states its grain, time basis and inclusion rules.
-
-**9. Keys that agree in meaning but not in shape.** One system stores a customer as a UUID string,
-another as a 64-bit integer, a third as a zero-padded string, or the same code in different case.
-Joins across them do not fail: implicit casts, trimmed zeros and case-sensitive comparison quietly
-drop or mismatch rows, and the totals are simply off. Normalize keys to one canonical type and
-form at the boundary, and assert join coverage (the share of rows that found a match) so a drop
-in matches fails the run instead of shrinking a report.
+Attribution through dimensions, the reason behind a change, metric definitions and key shapes are
+in [analytics semantics](analytics-semantics.md): failures where the load is right and the meaning
+is wrong.
 
 ## Make correctness part of "success"
 
@@ -173,26 +148,22 @@ reconciliation fails, because only they know whether a difference is a bug or a 
 - [ ] Out-of-order changes are resolved by source position or version, not arrival order
 - [ ] Reports bucket by business time, with an explicit time zone and a reprocessing lookback
 - [ ] Closed, published periods change only through explicit adjustments
-- [ ] Dimensions used for historical attribution are versioned (type 2), joined at business time
 - [ ] Hard deletes and soft-delete flags are propagated and respected downstream
 - [ ] Row-count and monetary reconciliation against the source gates publication
 - [ ] Unexplained monetary differences fail closed; exceptions are owner-approved and expire
 - [ ] Each reconciliation result is stored with its run id as evidence
-- [ ] Join keys are normalized to one type and form; join coverage is asserted
 - [ ] A failing batch leaves the previous good data visible (write-audit-publish)
 - [ ] Freshness is measured on business timestamps, not job completion time
-- [ ] Decision metrics have one owned definition (grain, time basis, inclusion rules)
 
 ---
 
 *Synthesized from TechCraft's Data Architecture series, parts P2, P4 and P10
 ([collection](https://www.patreon.com/collection/2451327)). From the posts: the "green pipeline,
-wrong revenue" framing, the grain, duplicate and time-axis failure points, CDC losing the reason
-for a change, conflicting team definitions of revenue, gating completion on uniqueness, missing
+wrong revenue" framing, the grain, duplicate and time-axis failure points, gating completion on uniqueness, missing
 rows and reconciled totals, handing data-meaning ownership to the producing domain (P2), and the
-sibling-fact fan-out with its signed-movement fix, versioned dimensions, protecting closed periods
-from late events, and holding consumers on the last certified data (P4), and identifier-type
-mismatches across systems, fail-closed monetary deltas with expiring exceptions, and stored
+sibling-fact fan-out with its signed-movement fix, protecting closed periods
+from late events, and holding consumers on the last certified data (P4), and
+fail-closed monetary deltas with expiring exceptions, and stored
 reconciliation evidence (P10). This repository's: the
 out-of-order and delete-propagation failure modes, write-audit-publish, the freshness and
 input-contract assertions, and the checklist.*

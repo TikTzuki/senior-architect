@@ -1,5 +1,5 @@
 ---
-source_sha256: 62549cfcb6c652e2782533832dfddbb3a15d34e5caa75a1391d093cba2dcb8e9
+source_sha256: 32b679fd8b7ff6be4be89e5138c6296ebf3cc75785ab56f49b33a9229ae4a778
 ---
 
 # Index & query plan
@@ -9,7 +9,8 @@ là vì bảng nhỏ, không phải vì query plan tốt.
 
 Thuộc nhóm storage: [storage engine](storage-engines.md) ·
 **index & query plan** (trang này) · [replication & sharding](replication-and-sharding.md) · [bố trí replica & quorum](replica-placement-and-quorums.md) ·
-[session consistency](session-consistency.md) · [connection pool & độ trễ](connection-pools-and-latency.md)
+[session consistency](session-consistency.md) · [connection pool](connection-pools-and-latency.md) ·
+[round trip của query](query-round-trips.md)
 
 ## Mục lục
 
@@ -169,7 +170,7 @@ nhất, vì về bản chất N+1 vô hình khi code review.
 Lý do nó đau hơn vẻ ngoài: chi phí nằm ở **round trip**, không ở độ phức tạp của query. Mỗi query đều có
 index đàng hoàng và thực sự nhanh — lỗi là *số lượng*, nhân với độ trễ mạng. Hệ số nhân đó là một thuộc
 tính của cách deploy, nên cùng một đoạn code chạy ổn trên localhost và thành thảm họa khi đi qua các
-availability zone. Xem [connection-pools-and-latency](connection-pools-and-latency.md).
+availability zone. Xem [round trip của query](query-round-trips.md).
 
 ## Đọc EXPLAIN
 

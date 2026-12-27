@@ -1,5 +1,5 @@
 ---
-source_sha256: 1b808427f536df277fcc11cb0dcd5de31b297cddbe0915b7c051d49c70688091
+source_sha256: 2028684a78612e4afa3fd8519d705c83bfd5733a1d9fb501c4bc64681e681e0f
 ---
 
 # Storage engine
@@ -9,7 +9,8 @@ chậm" thực chất là "phải lấy quá nhiều page từ đĩa", và cách
 
 Thuộc nhóm storage: **storage engine** (trang này) ·
 [index & query plan](indexes-and-query-plans.md) · [replication & sharding](replication-and-sharding.md) · [bố trí replica & quorum](replica-placement-and-quorums.md) ·
-[session consistency](session-consistency.md) · [connection pool & độ trễ](connection-pools-and-latency.md)
+[session consistency](session-consistency.md) · [connection pool](connection-pools-and-latency.md) ·
+[round trip của query](query-round-trips.md)
 
 ## Mục lục
 
