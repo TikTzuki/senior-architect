@@ -5,7 +5,7 @@ responds when idle.** Near that limit, waiting grows without bound while complet
 capacity as goodput at a given offered load, and find where it stops rising before traffic does.
 
 Part of the performance set: [performance investigation](performance-investigation.md) ·
-**capacity and saturation** (this file). Related:
+**capacity and saturation** (this file) · [load testing](load-testing.md). Related:
 [server concurrency model](server-concurrency-model.md) for bounded queues,
 [rate limiting](rate-limiting.md#rate-limiting-is-not-load-shedding) for load shedding,
 [connection pools and latency](connection-pools-and-latency.md#bigger-pools-make-it-worse).
@@ -39,7 +39,7 @@ traffic, that database would need 175% CPU. The ceiling has not moved.
 - **Nothing competes.** A single client never queues behind a lock, a pool slot or a core, so all of
   its response time looks like work.
 - **Generators back off with the server.** A fixed set of virtual users that wait for each reply
-  sends less as the system slows, so overload never builds.
+  sends less as the system slows, so overload never builds; see [load testing](load-testing.md).
 - **Short runs end before the backlog does.** Nobody measures how long the queues take to drain.
 
 ## Work and waiting

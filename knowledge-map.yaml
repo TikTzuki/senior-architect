@@ -172,6 +172,11 @@ lessons:
     group: performance
     tags: [ performance, tier-3-production-data ]
     sidebar_position: 2
+  load-testing.md:
+    title: Load Testing
+    group: performance
+    tags: [ performance, tier-3-production-data ]
+    sidebar_position: 3
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage
