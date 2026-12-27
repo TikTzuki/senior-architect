@@ -10,7 +10,8 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) · [data contracts](data-contracts.md) ·
 [stream processing](stream-processing.md) · [versioned metrics](versioned-metrics.md) ·
-[data quality checks](data-quality-checks.md) · **deletion across copies** (this file)
+[data quality checks](data-quality-checks.md) · **deletion across copies** (this file) ·
+[ML training data](ml-training-data.md)
 
 Keeping personal data out of append-only history in the first place (a separate PII store,
 crypto-shredding) is in [data retention and history](data-retention-and-history.md#erasure-when-history-is-append-only).

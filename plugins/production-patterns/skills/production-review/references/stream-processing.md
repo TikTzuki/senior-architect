@@ -11,7 +11,7 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [federated data access](federated-data-access.md) · [data contracts](data-contracts.md) ·
 **stream processing** (this file) ·
 [versioned metrics](versioned-metrics.md) · [data quality checks](data-quality-checks.md) ·
-[deletion across copies](deletion-across-copies.md)
+[deletion across copies](deletion-across-copies.md) · [ML training data](ml-training-data.md)
 
 Delivery guarantees, idempotent handlers and the outbox live in
 [message delivery semantics](message-delivery-semantics.md); this lesson assumes them.

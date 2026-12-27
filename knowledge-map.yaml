@@ -156,6 +156,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, security, tier-3-production-data ]
     sidebar_position: 11
+  ml-training-data.md:
+    title: ML Training Data
+    group: data-architecture
+    tags: [ data-architecture, data-modeling, tier-3-production-data ]
+    sidebar_position: 12
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

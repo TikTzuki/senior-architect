@@ -11,7 +11,7 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [federated data access](federated-data-access.md) · [data contracts](data-contracts.md) ·
 [stream processing](stream-processing.md) · **versioned metrics** (this file) ·
 [data quality checks](data-quality-checks.md) ·
-[deletion across copies](deletion-across-copies.md)
+[deletion across copies](deletion-across-copies.md) · [ML training data](ml-training-data.md)
 
 ## Contents
 
