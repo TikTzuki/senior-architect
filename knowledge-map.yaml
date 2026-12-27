@@ -126,6 +126,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, storage, tier-3-production-data ]
     sidebar_position: 5
+  federated-data-access.md:
+    title: Federated Data Access
+    group: data-architecture
+    tags: [ data-architecture, distributed-systems, tier-3-production-data ]
+    sidebar_position: 6
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage
