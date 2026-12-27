@@ -121,6 +121,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, security, tier-3-production-data ]
     sidebar_position: 4
+  tables-on-object-storage.md:
+    title: Tables on Object Storage
+    group: data-architecture
+    tags: [ data-architecture, storage, tier-3-production-data ]
+    sidebar_position: 5
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

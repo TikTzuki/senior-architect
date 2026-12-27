@@ -6,7 +6,8 @@ same memory, disk, connections and vacuum horizon as every transaction.
 
 Part of the data-architecture set: **analytics on the production database** (this file) ·
 [analytics pipeline correctness](analytics-pipeline-correctness.md) ·
-[change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md)
+[change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md) ·
+[tables on object storage](tables-on-object-storage.md)
 
 ## Contents
 

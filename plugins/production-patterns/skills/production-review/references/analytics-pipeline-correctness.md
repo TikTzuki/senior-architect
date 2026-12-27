@@ -6,7 +6,8 @@ the wrong day, or summed at the wrong grain, and those are the failures that rea
 
 Part of the data-architecture set: [analytics on the production database](analytics-on-production-database.md) ·
 **analytics pipeline correctness** (this file) · [change data capture](change-data-capture.md) ·
-[raw data landing zone](raw-data-landing-zone.md)
+[raw data landing zone](raw-data-landing-zone.md) ·
+[tables on object storage](tables-on-object-storage.md)
 
 ## Contents
 
