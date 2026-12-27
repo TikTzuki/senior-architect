@@ -75,7 +75,7 @@ systems are hard not because of technology, but because you no longer control ev
 
 | # | Series | Lesson coverage here |
 |---|---|---|
-| 9 | Data Architecture | in progress (P0–P2 of P0–P20), 2 lessons — [analytics-on-production-database](../../production-review/references/analytics-on-production-database.md), [analytics-pipeline-correctness](../../production-review/references/analytics-pipeline-correctness.md) |
+| 9 | Data Architecture | in progress (P0–P5 of P0–P20), 4 lessons — [analytics-on-production-database](../../production-review/references/analytics-on-production-database.md), [analytics-pipeline-correctness](../../production-review/references/analytics-pipeline-correctness.md), [change-data-capture](../../production-review/references/change-data-capture.md), [raw-data-landing-zone](../../production-review/references/raw-data-landing-zone.md) |
 | 10 | Production Data Operation | not swept; topically related — [schema-migrations](../../production-review/references/schema-migrations.md) |
 | 11 | Production Database Design | none |
 | 12 | Database Optimization | not swept; topically related — [indexes-and-query-plans](../../production-review/references/indexes-and-query-plans.md) |

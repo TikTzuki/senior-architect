@@ -5,7 +5,8 @@ moved and no step crashed. It says nothing about whether rows were doubled, drop
 the wrong day, or summed at the wrong grain, and those are the failures that reach a finance report.
 
 Part of the data-architecture set: [analytics on the production database](analytics-on-production-database.md) ·
-**analytics pipeline correctness** (this file)
+**analytics pipeline correctness** (this file) · [change data capture](change-data-capture.md) ·
+[raw data landing zone](raw-data-landing-zone.md)
 
 ## Contents
 
@@ -52,6 +53,19 @@ aggregating, every order is repeated once per child and the sum inflates. Nothin
 total is simply larger. Aggregate each side to the target grain *before* joining, and declare
 the grain as a uniqueness test that fails the run.
 
+The same multiplication happens between two *sibling* facts of one parent. Joining captures to
+refunds on `order_id` pairs every capture with every refund: two captures and three refunds give
+six rows, each capture counted three times and each refund twice. Facts at different grains are
+not joined to each other; they are stacked at the grain they share, one signed money movement:
+
+```sql
+SELECT 'capture' AS source, capture_id AS movement_id, order_id, +amount AS signed_amount
+FROM captures_deduped
+UNION ALL
+SELECT 'refund', refund_id, order_id, -amount FROM refunds_deduped
+-- unique key (source, movement_id); net per order = SUM(signed_amount)
+```
+
 **2. Duplicate loads.** CDC and most queues are at-least-once, and every retry, connector restart
 or backfill can deliver a change again. An append-only load turns each redelivery into an extra
 row, and `SUM`/`COUNT` count it. Loads must be idempotent: `MERGE` on the business key, or
@@ -70,18 +84,33 @@ Bucket by the business time the report is about, choose the day boundary's time 
 and re-process a lookback window so late arrivals land in the right period. The time-axis
 argument is developed in [temporal-data](temporal-data.md).
 
-**5. Deletes that never arrive.** A pipeline that loads from periodic snapshots or from
+Late arrivals have a second trap once a period is closed and its figures reported. A refund that
+arrives in September for an August order must not silently change August's published total. Book
+it in the period it took effect, and change a closed period only through an explicit, recorded
+adjustment, so last month's report reads the same when it is re-run.
+
+**5. Dimensions overwritten in place.** Facts are attributed through dimensions: customer region,
+merchant tier, product category. If the dimension table is updated in place (type 1 in the usual
+slowly-changing-dimension terms), moving a customer from the North region to the South
+re-attributes all of that customer's past revenue to the South, and last year's regional report
+changes without a single fact changing. Dimensions used for historical attribution must be
+versioned with validity periods (type 2), and facts joined to the version valid at the fact's
+business time. Overwriting is right only for corrections with no analytical history, such as a
+mistyped name.
+
+**6. Deletes that never arrive.** A pipeline that loads from periodic snapshots or from
 `updated_at > :last_run` never sees a hard-deleted row, so the warehouse keeps counting it. A
 soft-delete flag that the downstream query ignores has the same effect. Capture deletes from the
 log or as tombstones, and treat deletion and erasure as data the pipeline must carry. See
 [data-retention-and-history](data-retention-and-history.md).
 
-**6. Meaning lost in a row change.** CDC records that `status` became `CANCELLED`, not *why*:
+**7. Meaning lost in a row change.** CDC records that `status` became `CANCELLED`, not *why*:
 a fraud rejection, a duplicate order merged into another, and an authorization that expired
-before capture each count differently against gross and net revenue. If a report depends on the reason, the reason must be a column or a domain event
-the producer owns, not something reverse-engineered from row diffs downstream.
+before capture each count differently against gross and net revenue. If a report depends on the
+reason, the reason must be a column or a domain event the producer owns, not something
+reverse-engineered from row diffs downstream; see [change-data-capture](change-data-capture.md).
 
-**7. One name, several definitions.** When every team computes "revenue" from raw tables, each
+**8. One name, several definitions.** When every team computes "revenue" from raw tables, each
 picks its own filter, time basis and refund window. Two dashboards disagree, both queries are
 "correct", and the organization argues about numbers instead of acting. A metric used for
 decisions needs one owned definition that states its grain, time basis and inclusion rules.
@@ -97,7 +126,9 @@ extract ─► load to staging ─► ASSERT ─┬─ pass ─► publish (swap
 
 This write-audit-publish shape means a bad batch is never visible to consumers. A run that fails
 its assertions leaves the last good data in place and pages someone, instead of publishing wrong
-numbers with a green tick.
+numbers with a green tick. Tell consumers too: a dashboard that says it is showing yesterday's
+certified figures because today's batch failed reconciliation is far better than one that looks
+fresh and is wrong.
 
 Assertions worth having, in order of how often they catch real incidents:
 
@@ -118,10 +149,13 @@ reconciliation fails, because only they know whether a difference is a bug or a 
 
 - [ ] Every output table declares its grain, and a uniqueness test on it fails the run
 - [ ] Parent-level measures are aggregated before joining child tables
+- [ ] Facts at different grains are stacked as signed movements, never joined to each other
 - [ ] Loads are idempotent (`MERGE` on business key or partition overwrite); re-running a day
       does not change its totals
 - [ ] Out-of-order changes are resolved by source position or version, not arrival order
 - [ ] Reports bucket by business time, with an explicit time zone and a reprocessing lookback
+- [ ] Closed, published periods change only through explicit adjustments
+- [ ] Dimensions used for historical attribution are versioned (type 2), joined at business time
 - [ ] Hard deletes and soft-delete flags are propagated and respected downstream
 - [ ] Row-count and monetary reconciliation against the source gates publication
 - [ ] A failing batch leaves the previous good data visible (write-audit-publish)
@@ -130,10 +164,12 @@ reconciliation fails, because only they know whether a difference is a bug or a 
 
 ---
 
-*Synthesized from TechCraft's Data Architecture series, part P2
-([collection](https://www.patreon.com/collection/2451327)). From the post: the "green pipeline,
+*Synthesized from TechCraft's Data Architecture series, parts P2 and P4
+([collection](https://www.patreon.com/collection/2451327)). From the posts: the "green pipeline,
 wrong revenue" framing, the grain, duplicate and time-axis failure points, CDC losing the reason
 for a change, conflicting team definitions of revenue, gating completion on uniqueness, missing
-rows and reconciled totals, and handing data-meaning ownership to the producing domain. This
-repository's: the out-of-order and delete-propagation failure modes, write-audit-publish, the
-freshness and input-contract assertions, and the checklist.*
+rows and reconciled totals, handing data-meaning ownership to the producing domain (P2), and the
+sibling-fact fan-out with its signed-movement fix, versioned dimensions, protecting closed periods
+from late events, and holding consumers on the last certified data (P4). This repository's: the
+out-of-order and delete-propagation failure modes, write-audit-publish, the freshness and
+input-contract assertions, and the checklist.*
