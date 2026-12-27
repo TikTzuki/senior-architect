@@ -111,6 +111,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, tier-3-production-data ]
     sidebar_position: 2
+  change-data-capture.md:
+    title: Change Data Capture
+    group: data-architecture
+    tags: [ data-architecture, storage, tier-3-production-data ]
+    sidebar_position: 3
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage
