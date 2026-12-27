@@ -131,6 +131,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, distributed-systems, tier-3-production-data ]
     sidebar_position: 6
+  data-contracts.md:
+    title: Data Contracts
+    group: data-architecture
+    tags: [ data-architecture, api-design, tier-3-production-data ]
+    sidebar_position: 7
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

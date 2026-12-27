@@ -7,7 +7,8 @@ must never be read as a source that said "no".
 Part of the data-architecture set: [analytics on the production database](analytics-on-production-database.md) ·
 [analytics pipeline correctness](analytics-pipeline-correctness.md) ·
 [change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md) ·
-[tables on object storage](tables-on-object-storage.md) · **federated data access** (this file)
+[tables on object storage](tables-on-object-storage.md) · **federated data access** (this file) ·
+[data contracts](data-contracts.md)
 
 ## Contents
 

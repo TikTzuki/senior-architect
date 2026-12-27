@@ -8,7 +8,8 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [analytics pipeline correctness](analytics-pipeline-correctness.md) ·
 [change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md) ·
 **tables on object storage** (this file) ·
-[federated data access](federated-data-access.md)
+[federated data access](federated-data-access.md) ·
+[data contracts](data-contracts.md)
 
 ## Contents
 
