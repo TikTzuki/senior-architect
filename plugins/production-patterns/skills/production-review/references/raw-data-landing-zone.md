@@ -90,6 +90,9 @@ That needs, for every landed batch:
 - **The schema as it was at landing**, because the source schema will have moved on
 - **Counts and checksums**, so a partially written batch is detectable
 - **An owner, a purpose and a retention period**, after which it is deleted, not kept by habit
+- **Access that expires.** Temporary grants to sensitive zones, for an investigation or a
+  contractor, carry an end date and are revoked automatically; a shared role with no expiry is how
+  read access to personal data outlives the reason it was granted
 
 **Quarantine without losing count.** Malformed records should neither crash the pipeline nor
 disappear. Route them to a quarantine area with a reason, and enforce the balance
@@ -112,17 +115,19 @@ over live tables shows readers a mix of old and new logic, and duplicates rows i
 - [ ] Line-level data is kept (governed) rather than only aggregates, when definitions may change
 - [ ] Landed batches record source position, load time, schema version, counts and checksums
 - [ ] Raw zones have an owner, a purpose, least-privilege access and an enforced retention period
+- [ ] Temporary access to sensitive data has an expiry and is revoked automatically
 - [ ] Malformed records go to quarantine with a reason; `input = accepted + quarantined` is checked
 - [ ] Replays pin data partitions, code version and reference-data version
 - [ ] Replays write beside live data and switch atomically after reconciliation
 
 ---
 
-*Synthesized from TechCraft's Data Architecture series, part P5
-([collection](https://www.patreon.com/collection/2451327)). From the post: the leaked provider
+*Synthesized from TechCraft's Data Architecture series, parts P5 and P10
+([collection](https://www.patreon.com/collection/2451327)). From the posts: the leaked provider
 secret in a "load everything" raw zone, the opposite loss of signal from aggregating and deleting
 raw data, deciding transformation placement per transformation, dropping secrets and tokenizing PII
 before loading, quarantine with a count balance, the properties of governed raw data, and replay
-from pinned inputs into a shadow partition with an atomic switch. This repository's: the
+from pinned inputs into a shadow partition with an atomic switch (P5), and temporary access that
+outlived its purpose (P10). This repository's: the
 existence-versus-interpretation test, allowlist extraction, keyed tokenization, reference-data
 versioning as a replay input, and the checklist.*

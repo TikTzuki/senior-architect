@@ -116,6 +116,13 @@ picks its own filter, time basis and refund window. Two dashboards disagree, bot
 "correct", and the organization argues about numbers instead of acting. A metric used for
 decisions needs one owned definition that states its grain, time basis and inclusion rules.
 
+**9. Keys that agree in meaning but not in shape.** One system stores a customer as a UUID string,
+another as a 64-bit integer, a third as a zero-padded string, or the same code in different case.
+Joins across them do not fail: implicit casts, trimmed zeros and case-sensitive comparison quietly
+drop or mismatch rows, and the totals are simply off. Normalize keys to one canonical type and
+form at the boundary, and assert join coverage (the share of rows that found a match) so a drop
+in matches fails the run instead of shrinking a report.
+
 ## Make correctness part of "success"
 
 The fix is not a better orchestrator. It is moving data checks *into* the definition of done:
@@ -130,6 +137,12 @@ its assertions leaves the last good data in place and pages someone, instead of 
 numbers with a green tick. Tell consumers too: a dashboard that says it is showing yesterday's
 certified figures because today's batch failed reconciliation is far better than one that looks
 fresh and is wrong.
+
+For money, the gate has no automatic tolerance. An unexplained monetary difference between source
+and output fails closed: no job, rule or threshold waives it. A legitimate difference, such as a
+known manual adjustment, is accepted only through an exception that a named owner approves and
+that expires. Each check writes its result (counts, totals, checksums, run id, time) to a durable
+record, so "was this figure reconciled?" has an answer that does not depend on anyone's memory.
 
 Assertions worth having, in order of how often they catch real incidents:
 
@@ -159,18 +172,23 @@ reconciliation fails, because only they know whether a difference is a bug or a 
 - [ ] Dimensions used for historical attribution are versioned (type 2), joined at business time
 - [ ] Hard deletes and soft-delete flags are propagated and respected downstream
 - [ ] Row-count and monetary reconciliation against the source gates publication
+- [ ] Unexplained monetary differences fail closed; exceptions are owner-approved and expire
+- [ ] Each reconciliation result is stored with its run id as evidence
+- [ ] Join keys are normalized to one type and form; join coverage is asserted
 - [ ] A failing batch leaves the previous good data visible (write-audit-publish)
 - [ ] Freshness is measured on business timestamps, not job completion time
 - [ ] Decision metrics have one owned definition (grain, time basis, inclusion rules)
 
 ---
 
-*Synthesized from TechCraft's Data Architecture series, parts P2 and P4
+*Synthesized from TechCraft's Data Architecture series, parts P2, P4 and P10
 ([collection](https://www.patreon.com/collection/2451327)). From the posts: the "green pipeline,
 wrong revenue" framing, the grain, duplicate and time-axis failure points, CDC losing the reason
 for a change, conflicting team definitions of revenue, gating completion on uniqueness, missing
 rows and reconciled totals, handing data-meaning ownership to the producing domain (P2), and the
 sibling-fact fan-out with its signed-movement fix, versioned dimensions, protecting closed periods
-from late events, and holding consumers on the last certified data (P4). This repository's: the
+from late events, and holding consumers on the last certified data (P4), and identifier-type
+mismatches across systems, fail-closed monetary deltas with expiring exceptions, and stored
+reconciliation evidence (P10). This repository's: the
 out-of-order and delete-propagation failure modes, write-audit-publish, the freshness and
 input-contract assertions, and the checklist.*
