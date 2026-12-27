@@ -1,5 +1,5 @@
 ---
-source_sha256: d7eb463f783d2db37659e42ebad02d0ef4f4158827bda270fcad3138468fa0b3
+source_sha256: c6fb38b5b1e0f763b96c9a22b60747b8b513f0b14dbf2f1b058d207297ef3358
 ---
 
 # Lock & transaction dài
@@ -89,7 +89,9 @@ Ngoài ra:
   đủ nhanh để nhận nó trước cả khi transaction commit.
 - **Đặt `lock_timeout` và `statement_timeout`.** Một thất bại có giới hạn tốt hơn một lần treo không
   giới hạn. Dùng `SELECT ... FOR UPDATE NOWAIT` hoặc `SKIP LOCKED` khi workload cho phép — `SKIP LOCKED`
-  là cách chuẩn để xây một bảng hàng đợi mà các worker không chặn lẫn nhau.
+  là cách chuẩn để xây một bảng hàng đợi mà các worker không chặn lẫn nhau. Nó sai ở bất kỳ chỗ nào kết
+  quả cần đủ mọi row: một phép tính tổng hay một lần cân bằng lại mà bỏ qua các row đang bị lock thì
+  không nhanh hơn, mà là sai.
 - **Chia nhỏ các update hàng loạt.** Một transaction cập nhật một triệu row giữ một triệu lock và chặn
   mọi thứ. Chia thành từng đợt, commit giữa các đợt.
 - **Không giữ transaction xuyên qua một tương tác của người dùng.** Không bao giờ.
@@ -125,7 +127,7 @@ SELECT pid,
        left(query, 80)
 FROM pg_stat_activity
 WHERE state <> 'idle'
-ORDER BY xact_age DESC NULLS LAST;
+ORDER BY txn_age DESC NULLS LAST;
 
 -- The blocking chain
 SELECT pid, pg_blocking_pids(pid), left(query, 60)
@@ -138,7 +140,14 @@ Join `pg_locks` với `pg_stat_activity` cho bạn bức tranh đầy đủ. Tr�
 cùng tập lock của cả hai transaction, thường là đủ để nhận ra vấn đề thứ tự.
 
 **Đặt alert theo tuổi của transaction**, không chỉ theo thời lượng query. Transaction chạy lâu nhất là
-chỉ báo sớm cho cả tranh chấp lẫn bloat, và chỉ tốn một query rẻ.
+chỉ báo sớm cho cả tranh chấp lẫn bloat, và chỉ tốn một query rẻ. Một backfill tính toán giữa các câu
+lệnh trong khi vẫn giữ lock trông vô hại nếu chỉ nhìn tuổi của query.
+
+`EXPLAIN ANALYZE` trên một câu lệnh bị chặn báo một thời gian đã bao gồm cả thời gian chờ lock. Với
+`FOR UPDATE`, `UPDATE` hay `DELETE`, nó còn lấy lock thật, nên đừng chạy nó trên một bảng nóng giữa lúc
+đang có sự cố. Lấy mẫu `pg_blocking_pids()` theo từng khoảng: mỗi lần gọi đều chiếm quyền truy cập độc
+quyền vào lock manager trong chốc lát. Một câu lệnh chờ hàng giây để làm 40 ms việc cần sửa bên đang chặn
+nó, không cần thêm index; xem [quan sát query](query-observability.md).
 
 ## Checklist review
 
@@ -148,12 +157,17 @@ chỉ báo sớm cho cả tranh chấp lẫn bloat, và chỉ tốn một query 
 - [ ] Publish lên queue diễn ra sau commit, hoặc qua outbox
 - [ ] Transaction được mở càng muộn và đóng càng sớm càng tốt
 - [ ] Mọi nhánh — kể cả exception — đều commit hoặc rollback trước khi trả connection
-- [ ] Bảng worker/queue dùng `FOR UPDATE SKIP LOCKED` thay vì chặn nhau
+- [ ] Bảng worker/queue dùng `FOR UPDATE SKIP LOCKED`; những lượt đọc cần đủ mọi row không bao giờ skip
 - [ ] Tuổi của transaction chạy lâu được giám sát và có alert
 
 ---
 
 *Bản dịch tiếng Việt của bài học cùng tên. Ban đầu được viết từ thực tiễn đã được kiểm chứng, sau đó
 đối chiếu với series Database Internals của TechCraft, các phần P6, P9 và P17
-([collection](https://www.patreon.com/collection/2115129)). MVCC bloat và vacuum được mở rộng trong
-[storage-engines](storage-engines.md). Phần chẩn đoán và checklist là của repository này.*
+([collection](https://www.patreon.com/collection/2115129)), và với series Database Optimization, phần P7
+([collection](https://www.patreon.com/collection/2555584)): thời gian chờ lock so với thời gian làm việc,
+tuổi của transaction so với tuổi của query trong một backfill, việc `EXPLAIN ANALYZE` bao gồm thời gian
+chờ lock và lấy lock thật, cái giá của việc poll `pg_blocking_pids()`, và việc `SKIP LOCKED` sai khi mọi
+row đều quan trọng. SQL và plan của bài đó là code block hoặc ảnh và chưa được đọc. MVCC bloat và vacuum
+được mở rộng trong [storage-engines](storage-engines.md). Phần chẩn đoán và checklist là của repository
+này.*
