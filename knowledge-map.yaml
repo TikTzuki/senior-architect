@@ -141,6 +141,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, messaging, tier-3-production-data ]
     sidebar_position: 8
+  versioned-metrics.md:
+    title: Versioned Metrics
+    group: data-architecture
+    tags: [ data-architecture, data-modeling, tier-3-production-data ]
+    sidebar_position: 9
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

@@ -10,7 +10,8 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md) ·
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) · **data contracts** (this file) ·
-[stream processing](stream-processing.md)
+[stream processing](stream-processing.md) ·
+[versioned metrics](versioned-metrics.md)
 
 Related: [event schema evolution](event-schema-evolution.md) covers keeping a stored event history
 readable; [API contracts](api-contracts.md) covers request/response breakage. This lesson is about
