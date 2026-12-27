@@ -78,7 +78,7 @@ systems are hard not because of technology, but because you no longer control ev
 | 9 | Data Architecture | swept (P0–P20), 12 lessons — [analytics-on-production-database](../../production-review/references/analytics-on-production-database.md), [analytics-pipeline-correctness](../../production-review/references/analytics-pipeline-correctness.md), [change-data-capture](../../production-review/references/change-data-capture.md), [data-contracts](../../production-review/references/data-contracts.md), [data-quality-checks](../../production-review/references/data-quality-checks.md), [deletion-across-copies](../../production-review/references/deletion-across-copies.md), [federated-data-access](../../production-review/references/federated-data-access.md), [ml-training-data](../../production-review/references/ml-training-data.md), [raw-data-landing-zone](../../production-review/references/raw-data-landing-zone.md), [stream-processing](../../production-review/references/stream-processing.md), [tables-on-object-storage](../../production-review/references/tables-on-object-storage.md), [versioned-metrics](../../production-review/references/versioned-metrics.md) |
 | 10 | Production Data Operation | not swept; topically related — [schema-migrations](../../production-review/references/schema-migrations.md) |
 | 11 | Production Database Design | none |
-| 12 | Database Optimization | not swept; topically related — [indexes-and-query-plans](../../production-review/references/indexes-and-query-plans.md) |
+| 12 | Database Optimization | in progress (P0–P2 of P0–P41; only P0–P8 saved so far), 1 lesson — [performance-investigation](../../production-review/references/performance-investigation.md); also related — [indexes-and-query-plans](../../production-review/references/indexes-and-query-plans.md) |
 
 **What you should end up understanding:** data does not stay inside one service's database — it
 flows through analytics, risk, finance, compliance, reporting, and support. Three claims worth
@@ -154,10 +154,10 @@ before it happens.
 |------------------------------|--------|-------|------------------------|
 | 1 — Foundations              | 4      | 4     | 0                      |
 | 2 — Distributed Thinking     | 4      | 4     | 0                      |
-| 3 — Production Data Systems  | 4      | 0     | 2                      |
+| 3 — Production Data Systems  | 4      | 1     | 1                      |
 | 4 — Production System Design | 11     | 1     | 0                      |
 | 5 — Technical Leadership     | 8      | 0     | 0                      |
-| **Total**                    | **31** | **9** | **2**                  |
+| **Total**                    | **31** | **10** | **1**                 |
 
 "Swept" means every published part of the series was saved, read in full, and decided against the
 knowledge base — captured as a lesson, used to extend one, or recorded as already covered. The

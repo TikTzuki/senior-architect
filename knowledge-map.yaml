@@ -7,11 +7,11 @@
 #   - production-review/SKILL.md links all 59 by RELATIVE path and the plugin resolves
 #     them through ${CLAUDE_PLUGIN_ROOT}; the files' content and location are load-bearing
 #     for anyone who installs from the marketplace.
-#   - 347 relative links run between these files, 100 of them crossing a set boundary,
+#   - 500 distinct links run between these files, 125 of them crossing a set boundary,
 #     so the "sets" are a graph, not a folder structure. They are tags, not directories.
 #
 # `group` drives the sidebar sub-grouping built in TikTzuki/tik_space/sidebars.ts, so the
-# eight sets show up as eight sidebar groups without a single file moving.
+# nine sets show up as nine sidebar groups without a single file moving.
 #
 # Tags must exist in TikTzuki/tik_space/docs/tags.yml or the site build fails.
 
@@ -19,6 +19,7 @@ groups:
   runtime: Backend runtime
   storage: Storage & databases
   data-architecture: Data architecture
+  performance: Performance
   transactions: Transactions & consistency
   data-modeling: Data modeling
   api-design: API design
@@ -161,6 +162,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, data-modeling, tier-3-production-data ]
     sidebar_position: 12
+  performance-investigation.md:
+    title: Performance Investigation
+    group: performance
+    tags: [ performance, observability, tier-3-production-data ]
+    sidebar_position: 1
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage
