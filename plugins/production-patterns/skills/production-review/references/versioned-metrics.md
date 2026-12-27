@@ -9,7 +9,8 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md) ·
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) · [data contracts](data-contracts.md) ·
-[stream processing](stream-processing.md) · **versioned metrics** (this file)
+[stream processing](stream-processing.md) · **versioned metrics** (this file) ·
+[data quality checks](data-quality-checks.md)
 
 ## Contents
 

@@ -146,6 +146,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, data-modeling, tier-3-production-data ]
     sidebar_position: 9
+  data-quality-checks.md:
+    title: Data Quality Checks
+    group: data-architecture
+    tags: [ data-architecture, observability, tier-3-production-data ]
+    sidebar_position: 10
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

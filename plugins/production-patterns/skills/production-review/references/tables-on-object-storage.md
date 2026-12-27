@@ -10,7 +10,7 @@ Part of the data-architecture set: [analytics on the production database](analyt
 **tables on object storage** (this file) ·
 [federated data access](federated-data-access.md) ·
 [data contracts](data-contracts.md) · [stream processing](stream-processing.md) ·
-[versioned metrics](versioned-metrics.md)
+[versioned metrics](versioned-metrics.md) · [data quality checks](data-quality-checks.md)
 
 ## Contents
 

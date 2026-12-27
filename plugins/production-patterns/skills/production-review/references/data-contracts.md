@@ -11,7 +11,7 @@ Part of the data-architecture set: [analytics on the production database](analyt
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) · **data contracts** (this file) ·
 [stream processing](stream-processing.md) ·
-[versioned metrics](versioned-metrics.md)
+[versioned metrics](versioned-metrics.md) · [data quality checks](data-quality-checks.md)
 
 Related: [event schema evolution](event-schema-evolution.md) covers keeping a stored event history
 readable; [API contracts](api-contracts.md) covers request/response breakage. This lesson is about
@@ -116,6 +116,13 @@ Unlike an event store, a shared table or topic can actually drop its old version
 is safe comes from observation, not from the catalog:
 
 1. Find readers from **query logs and topic consumer groups**, not only from registrations.
+   Lineage parsed statically from SQL is a starting point, not an inventory. It draws false edges,
+   linking every table a job reads to every table it writes, and it misses edges that run through
+   dynamic SQL, temporary tables or Python and Scala code. Compare declared lineage with what was
+   actually read over recent months. Some consumers are outside the platform entirely: manual
+   CSV downloads, BI extracts, spreadsheets, reverse-ETL syncs to SaaS tools. State which of those
+   you can see and which you are assuming, and ask the owners of critical consumers to confirm
+   the change on record.
 2. Publish the new version **alongside** the old one, through an adapter view or parallel topic.
    Write both only if a reconciliation between them runs and a rollback is planned. Otherwise
    dual-writing doubles the places where data can diverge.
@@ -134,16 +141,19 @@ Without step 4, v1, v2 and v3 run in parallel for good, each one a separate thin
 - [ ] Consumers name their columns; no `SELECT *` or positional reads of shared data
 - [ ] A changed meaning gets a new field, never the existing one
 - [ ] Consumers are found from query logs and consumer groups, not only registrations
+- [ ] Static lineage is checked against runtime reads; exports outside the platform are listed
 - [ ] Old versions are removed only after measured zero reads over a full business cycle
 - [ ] Dual-writes, if any, have reconciliation and a rollback plan
 
 ---
 
-*Synthesized from TechCraft's Data Architecture series, part P12
-([collection](https://www.patreon.com/collection/2451327)). From the post: schema versus contract,
+*Synthesized from TechCraft's Data Architecture series, parts P12 and P17
+([collection](https://www.patreon.com/collection/2451327)). From the posts: schema versus contract,
 the silently misrouted new enum value with consumers diverging, compatibility being directional and
 layered (structural, behavioural, semantic), meaning changes under a stable type, what a contract
 contains beyond schema, producer and consumer obligations, the consumer-veto risk, retiring on
-measured zero reads, and dual-write only with reconciliation and rollback. This repository's: the
+measured zero reads, and dual-write only with reconciliation and rollback (P12), and static-parser
+false and missing lineage edges, declared versus runtime lineage, consumers outside the warehouse,
+and recorded acknowledgement from critical consumers (P17). This repository's: the
 shipment example, the fallback counter, the Avro and Protobuf behaviour as stated here, positional
 consumers, the business-cycle rule, and the checklist.*
