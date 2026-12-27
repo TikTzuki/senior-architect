@@ -29,10 +29,10 @@ Thuộc nhóm backend runtime: [mô hình concurrency](server-concurrency-model.
 ## Anti-pattern
 
 ```yaml
-# Thay đổi một ký tự. Không test. Thẳng lên production.
+# One-character change. No tests. Straight to production.
 database:
-  pool_size: 5          # trước là 50
-  timeout_ms: 100       # trước là 5000
+  pool_size: 5          # was 50
+  timeout_ms: 100       # was 5000
 ```
 
 Không có dòng code nào thay đổi, nên chẳng có gì chạy: không unit test, không type checker, không
@@ -42,7 +42,7 @@ retry kết liễu nốt phần còn lại.
 Và phiên bản tương đương ở phía deploy:
 
 ```bash
-kubectl set image deploy/api api=myapp:v2      # "lần deploy"
+kubectl set image deploy/api api=myapp:v2      # "the deploy"
 ```
 
 Được đối xử như một câu lệnh thay vì một thiết kế. Request đang xử lý bị rớt, migration của phiên bản

@@ -32,7 +32,7 @@ Thuộc nhóm thiết kế API: **hợp đồng & versioning** (trang này) ·
   {
     "id": "ord_123",
 -   "user_id": "usr_9",
-+   "customer_id": "usr_9",     // "rõ nghĩa hơn, tránh nhầm với các ID khác"
++   "customer_id": "usr_9",     // "clearer, avoids confusion with other IDs"
     "total": 1500
   }
 ```

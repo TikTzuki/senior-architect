@@ -40,7 +40,7 @@ acks=1                       # "faster"
 
 ```java
 // Cassandra keyspace RF=3, application code
-session.execute(debit_stmt.setConsistencyLevel(ONE))   // "lowest latency"
+session.execute(debit_stmt.setConsistencyLevel(ONE))   # "lowest latency"
 ```
 
 ```yaml

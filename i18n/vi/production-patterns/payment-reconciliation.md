@@ -39,12 +39,12 @@ chính đã hỏng.
 ## Anti-pattern
 
 ```python
-# Job chạy hằng đêm.
-for payment in db.query("SELECT * FROM payments"):          # quét toàn bộ bảng
-    remote = provider.get_payment(payment.provider_id)      # mỗi dòng một lời gọi API
+# Nightly job.
+for payment in db.query("SELECT * FROM payments"):          # full table scan
+    remote = provider.get_payment(payment.provider_id)      # one API call per row
     if remote.status != payment.status:
         db.execute("UPDATE payments SET status = ? WHERE id = ?",
-                   remote.status, payment.id)               # ghi đè âm thầm
+                   remote.status, payment.id)               # silent overwrite
 ```
 
 Ba lỗi cộng dồn:

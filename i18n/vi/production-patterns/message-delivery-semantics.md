@@ -34,7 +34,7 @@ Thuộc nhóm data modeling: [lưu giữ & lịch sử](data-retention-and-histo
 with db.transaction():
     payment.status = "succeeded"
     db.save(payment)
-queue.publish("payment_succeeded", payment.id)   # ← crash ở đây: event mất vĩnh viễn
+queue.publish("payment_succeeded", payment.id)   # ← crash here: event lost forever
 ```
 
 Hoặc tệ hơn, publish bên trong transaction — khi đó một lần rollback sẽ phát ra event cho một việc
@@ -45,7 +45,7 @@ chưa từng xảy ra.
 ```python
 def on_payment_succeeded(event):
     account = db.get(event.account_id)
-    account.balance += event.amount      # giao lại lần nữa là cộng tiền hai lần
+    account.balance += event.amount      # redelivery credits the money twice
     db.save(account)
 ```
 
@@ -126,7 +126,7 @@ Hình ảnh phản chiếu ở phía consumer. Ghi lại mọi message ID đã x
 ```sql
 BEGIN;
   INSERT INTO inbox (message_id, processed_at) VALUES (:message_id, now());
-  -- vi phạm unique ở đây => đã xử lý rồi => rollback và ack
+  -- unique violation here => already processed => roll back and ack
   UPDATE accounts SET balance = balance + :amount WHERE id = :account_id;
 COMMIT;
 ```
@@ -138,10 +138,10 @@ thắng, bên kia insert thất bại — cùng logic "ràng buộc thay cho ki�
 **Kiểm tra một kho khử trùng lặp nằm ngoài transaction là vô hiệu hóa nó:**
 
 ```python
-if inbox.contains(msg.id):   # kiểm tra
+if inbox.contains(msg.id):   # check
     return
-process(msg)                 # ← crash ở đây: hiệu ứng đã áp dụng, chưa bao giờ được ghi
-inbox.add(msg.id)            # ghi lại
+process(msg)                 # ← crash here: effect applied, never recorded
+inbox.add(msg.id)            # record
 ```
 
 Crash giữa hiệu ứng và bản ghi, và lần giao lại sẽ áp dụng nó thêm lần nữa. Kiểm tra rồi hành động

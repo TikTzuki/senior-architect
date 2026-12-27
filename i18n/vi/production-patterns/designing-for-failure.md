@@ -107,12 +107,12 @@ Phân loại mọi dependency, và làm cho việc phân loại hiện rõ trong
 Với trang đơn hàng ở trên:
 
 ```python
-order = order_service.get(order_id)                 # thiết yếu — lỗi nếu không khả dụng
+order = order_service.get(order_id)                 # essential — fail if unavailable
 invoice = safe(billing_service.get_invoice, order_id, default=None)
 tracking = safe(shipping_service.get_tracking, order_id, default=None)
 loyalty = safe(loyalty_service.get_points, order.user_id, default=None)
 reviews = safe(review_service.get_prompts, order_id, default=[])
-return render(order, invoice, tracking, loyalty, reviews)   # render kể cả khi thiếu phần
+return render(order, invoice, tracking, loyalty, reviews)   # renders with gaps
 ```
 
 Giờ availability của trang chỉ còn bằng availability của `order_service`, và trang hiển thị những gì

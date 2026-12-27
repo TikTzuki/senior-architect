@@ -29,7 +29,7 @@ Thuộc nhóm thiết kế API: [hợp đồng & versioning](api-contracts.md) �
 ## Anti-pattern
 
 ```python
-@app.get("/orders")            # không có bất kỳ giới hạn nào
+@app.get("/orders")            # no limit of any kind
 def list_orders(): ...
 ```
 

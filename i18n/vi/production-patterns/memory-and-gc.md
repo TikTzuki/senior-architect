@@ -29,15 +29,15 @@ Thuộc nhóm backend runtime: [mô hình concurrency](server-concurrency-model.
 ## Anti-pattern
 
 ```java
-// Nạp tất cả, biến đổi, trả về. Đúng, và sẽ OOM.
-List<Order> all = orderRepository.findAll();          // 4 triệu dòng vào heap
+// Load everything, transform, return. Correct, and it will OOM.
+List<Order> all = orderRepository.findAll();          // 4M rows into the heap
 return all.stream()
-          .map(this::toDto)                            // thêm 4 triệu object nữa
-          .collect(Collectors.toList());               // và một bản sao thứ ba
+          .map(this::toDto)                            // 4M more objects
+          .collect(Collectors.toList());               // and a third copy
 ```
 
 ```java
-// Một cache không giới hạn. Về mặt kỹ thuật là cache; về chức năng là leak.
+// A cache with no bound. Technically a cache; functionally a leak.
 private static final Map<String, Report> CACHE = new HashMap<>();
 ```
 

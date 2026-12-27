@@ -33,10 +33,10 @@ Một StatefulSet trông hoàn toàn đúng:
 
 ```yaml
 securityContext:
-  fsGroup: 1000                 # để pod ghi được vào volume của nó
+  fsGroup: 1000                 # so the pod can write its volume
 containers:
   - env:
-      - name: APP_PASSWORD      # được một bootstrap hook sử dụng
+      - name: APP_PASSWORD      # consumed by a bootstrap hook
         valueFrom: { secretKeyRef: { name: db-secret, key: app-password } }
       - name: DATA_DIR
         value: /var/lib/app/data
@@ -78,7 +78,7 @@ credential không thể rò vào cây process hay crash dump. Ví dụ thật �
 động supervisor của database:
 
 ```sh
-# Chỉ một tập nhỏ biến môi trường được phép giữ lại.
+# Only a small subset of environment variables is allowed.
 for E in $(printenv -0 | ... | grep -vE '^(KUBERNETES_(SERVICE|PORT)[_=]|(POD_(IP|NAMESPACE)|HOSTNAME|PATH|HOME)=)'); do
     unset $E
 done
@@ -140,7 +140,7 @@ volumes:
   - name: secrets
     secret:
       secretName: app-secret
-      defaultMode: 0440        # group đọc được; fsGroup cung cấp group
+      defaultMode: 0440        # group-readable; fsGroup supplies the group
 ```
 
 ```bash
@@ -178,15 +178,15 @@ Kiểm tra process, đừng bao giờ kiểm tra manifest — manifest là đầ
 ra:
 
 ```bash
-# Ứng dụng thực sự chạy dưới định danh nào?
+# What identity does the app actually run as?
 kubectl exec POD -- id app
 
-# Định danh đó đọc được gì? (không phải root đọc được gì)
+# What can that identity read? (not what root can read)
 kubectl exec POD -- su app -s /bin/sh -c \
   'id; cat /var/run/secrets/kubernetes.io/serviceaccount/token > /dev/null && echo READABLE'
 
-# Process thực sự nhận được gì, so với những gì container được trao?
-kubectl exec POD -- cat /proc/1/environ | tr '\0' '\n'   # hoặc file config được sinh ra
+# What did the process actually get, as opposed to what the container was given?
+kubectl exec POD -- cat /proc/1/environ | tr '\0' '\n'   # or the generated config file
 ```
 
 Lệnh thứ hai mới là lệnh quan trọng: `kubectl exec -- cat` thành công dưới quyền root trong khi user

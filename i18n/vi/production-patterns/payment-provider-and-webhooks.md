@@ -32,7 +32,7 @@ Thuộc nhóm thanh toán: [trạng thái & idempotency](payment-state-and-idemp
 try:
     result = provider.charge(amount)
 except TimeoutError:
-    mark_payment_failed(payment_id)        # ← giả định đắt giá
+    mark_payment_failed(payment_id)        # ← the expensive assumption
     return {"error": "Payment failed, please try again"}
 ```
 
@@ -53,9 +53,9 @@ Phiên bản tương tự với webhook:
 @app.post("/webhook")
 def webhook(payload):
     payment = db.get(payload["payment_id"])
-    payment.status = payload["status"]      # không kiểm tra chữ ký, không khử trùng lặp,
-    db.save(payment)                        # không kiểm tra chuyển trạng thái
-    send_receipt_email(payment)             # việc chậm nằm ngay trong request
+    payment.status = payload["status"]      # no signature check, no dedupe,
+    db.save(payment)                        # no transition validation
+    send_receipt_email(payment)             # slow work inside the request
     return 200
 ```
 
@@ -154,8 +154,8 @@ current_state + event_type  ->  is this transition legal?
 Hợp lệ: `pending → succeeded`. Không hợp lệ: `succeeded → pending`, `refunded → succeeded`. Một event
 dẫn tới chuyển trạng thái không hợp lệ sẽ được ghi lại rồi bỏ qua, không được áp dụng.
 
-Vì hai webhook có thể đến đồng thời, bước kiểm tra-và-cập nhật phải nguyên tử — một `UPDATE ...
-WHERE status = :expected` có điều kiện kèm kiểm tra số dòng bị ảnh hưởng, hoặc khóa dòng. Một phép
+Vì hai webhook có thể đến đồng thời, bước kiểm tra-và-cập nhật phải nguyên tử — một
+`UPDATE ... WHERE status = :expected` có điều kiện kèm kiểm tra số dòng bị ảnh hưởng, hoặc khóa dòng. Một phép
 kiểm tra đọc trạng thái rồi ghi lại trong hai câu lệnh riêng là đúng kiểu race condition gặp ở mọi
 nơi khác.
 
