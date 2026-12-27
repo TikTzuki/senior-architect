@@ -11,13 +11,14 @@
 #     so the "sets" are a graph, not a folder structure. They are tags, not directories.
 #
 # `group` drives the sidebar sub-grouping built in TikTzuki/tik_space/sidebars.ts, so the
-# seven sets show up as seven sidebar groups without a single file moving.
+# eight sets show up as eight sidebar groups without a single file moving.
 #
 # Tags must exist in TikTzuki/tik_space/docs/tags.yml or the site build fails.
 
 groups:
   runtime: Backend runtime
   storage: Storage & databases
+  data-architecture: Data architecture
   transactions: Transactions & consistency
   data-modeling: Data modeling
   api-design: API design
@@ -100,6 +101,11 @@ lessons:
     group: storage
     tags: [ storage, tier-3-production-data ]
     sidebar_position: 7
+  analytics-on-production-database.md:
+    title: Analytics on the Production Database
+    group: data-architecture
+    tags: [ data-architecture, storage, tier-3-production-data ]
+    sidebar_position: 1
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

@@ -1,5 +1,5 @@
 ---
-source_sha256: dafb6ab1f028a3b90fdb4a880364f8765854ff9f10f2e8351eb85827a86ab194
+source_sha256: 63adba2b3f9dbdadbbd5b8b5839926305c891808c95d49aa2b27172d6c598d19
 ---
 
 # Replication & sharding
@@ -75,7 +75,7 @@ thô:
 | Dữ liệu                                                                | Định tuyến               |
 |---------------------------------------------------------------------|---------------------|
 | Số dư, tồn kho, trạng thái thanh toán, bất cứ thứ gì sắp được dùng để ra quyết định | **Primary**         |
-| Analytics, báo cáo, dashboard, tìm kiếm, gợi ý             | Replica             |
+| Analytics, báo cáo, dashboard, tìm kiếm, gợi ý             | Replica, có giới hạn ([analytics trên production database](analytics-on-production-database.md)) |
 | Người dùng xem lại thứ họ vừa thay đổi                        | Primary (xem bên dưới) |
 
 **Giám sát lag như một tín hiệu hạng nhất** và chủ động hạ cấp: nếu lag vượt ngưỡng, chuyển lượt đọc

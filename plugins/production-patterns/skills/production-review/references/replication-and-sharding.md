@@ -69,7 +69,7 @@ So sending reads to a replica is a decision about which data may be stale, and i
 | Data                                                                | Route               |
 |---------------------------------------------------------------------|---------------------|
 | Balance, inventory, payment status, anything about to be decided on | **Primary**         |
-| Analytics, reports, dashboards, search, recommendations             | Replica             |
+| Analytics, reports, dashboards, search, recommendations             | Replica, with limits ([analytics on the production database](analytics-on-production-database.md)) |
 | A user's view of something they just changed                        | Primary (see below) |
 
 **Monitor lag as a first-class signal** and degrade deliberately: if lag exceeds a threshold, route
