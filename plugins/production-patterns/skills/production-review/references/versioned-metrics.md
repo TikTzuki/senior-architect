@@ -6,6 +6,7 @@ releases that state what changed and why the numbers moved.
 
 Part of the data-architecture set: [analytics on the production database](analytics-on-production-database.md) ·
 [analytics pipeline correctness](analytics-pipeline-correctness.md) ·
+[analytics semantics](analytics-semantics.md) ·
 [change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md) ·
 [tables on object storage](tables-on-object-storage.md) ·
 [federated data access](federated-data-access.md) · [data contracts](data-contracts.md) ·
@@ -56,7 +57,7 @@ sent, targets already set and audits already passed now disagree with the system
 and revenue recognised under accounting policy are all correct and all different. Calling them all
 "revenue" guarantees three numbers in one meeting. Give them distinct names and document how they
 relate. The goal is to explain differences, not force them to agree. See also
-[analytics pipeline correctness](analytics-pipeline-correctness.md) mode 8.
+[analytics semantics](analytics-semantics.md) mode 3.
 
 **3. The time basis is unstated.** "Revenue today" by `created_at`, `paid_at` and `recognised_at`
 are three numbers. So are days closed in UTC and in local time, and figures using two FX rate

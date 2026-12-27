@@ -6,6 +6,7 @@ snapshots and take on commit conflicts and maintenance that, done wrong, breaks 
 
 Part of the data-architecture set: [analytics on the production database](analytics-on-production-database.md) ·
 [analytics pipeline correctness](analytics-pipeline-correctness.md) ·
+[analytics semantics](analytics-semantics.md) ·
 [change data capture](change-data-capture.md) · [raw data landing zone](raw-data-landing-zone.md) ·
 **tables on object storage** (this file) ·
 [federated data access](federated-data-access.md) ·

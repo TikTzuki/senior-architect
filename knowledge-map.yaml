@@ -112,56 +112,61 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, tier-3-production-data ]
     sidebar_position: 2
+  analytics-semantics.md:
+    title: Analytics Semantics
+    group: data-architecture
+    tags: [ data-architecture, tier-3-production-data ]
+    sidebar_position: 3
   change-data-capture.md:
     title: Change Data Capture
     group: data-architecture
     tags: [ data-architecture, storage, tier-3-production-data ]
-    sidebar_position: 3
+    sidebar_position: 4
   raw-data-landing-zone.md:
     title: Raw Data Landing Zone
     group: data-architecture
     tags: [ data-architecture, security, tier-3-production-data ]
-    sidebar_position: 4
+    sidebar_position: 5
   tables-on-object-storage.md:
     title: Tables on Object Storage
     group: data-architecture
     tags: [ data-architecture, storage, tier-3-production-data ]
-    sidebar_position: 5
+    sidebar_position: 6
   federated-data-access.md:
     title: Federated Data Access
     group: data-architecture
     tags: [ data-architecture, distributed-systems, tier-3-production-data ]
-    sidebar_position: 6
+    sidebar_position: 7
   data-contracts.md:
     title: Data Contracts
     group: data-architecture
     tags: [ data-architecture, api-design, tier-3-production-data ]
-    sidebar_position: 7
+    sidebar_position: 8
   stream-processing.md:
     title: Stream Processing
     group: data-architecture
     tags: [ data-architecture, messaging, tier-3-production-data ]
-    sidebar_position: 8
+    sidebar_position: 9
   versioned-metrics.md:
     title: Versioned Metrics
     group: data-architecture
     tags: [ data-architecture, data-modeling, tier-3-production-data ]
-    sidebar_position: 9
+    sidebar_position: 10
   data-quality-checks.md:
     title: Data Quality Checks
     group: data-architecture
     tags: [ data-architecture, observability, tier-3-production-data ]
-    sidebar_position: 10
+    sidebar_position: 11
   deletion-across-copies.md:
     title: Deletion Across Copies
     group: data-architecture
     tags: [ data-architecture, security, tier-3-production-data ]
-    sidebar_position: 11
+    sidebar_position: 12
   ml-training-data.md:
     title: ML Training Data
     group: data-architecture
     tags: [ data-architecture, data-modeling, tier-3-production-data ]
-    sidebar_position: 12
+    sidebar_position: 13
   performance-investigation.md:
     title: Performance Investigation
     group: performance
