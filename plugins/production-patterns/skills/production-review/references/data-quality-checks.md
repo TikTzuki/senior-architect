@@ -98,11 +98,19 @@ dataset publishes its own state for each partition or period:
 | degraded | non-critical checks failed; usable with a visible warning |
 | blocked | a completeness or invariant check failed; not published to critical consumers |
 | recovering | the defect is fixed, but backfill or reconciliation has not finished |
+| revoked | was published, then withdrawn: a late file, an FX correction, a superseding load |
 
 Each consumer declares the minimum state it accepts, and the platform enforces it. An exploratory
 dashboard may read `degraded` with a banner. A payout run refuses anything but `passed`. The
 `recovering` state exists so that "the bug is fixed" is not taken to mean "the data is correct
 again".
+
+For data that moves money, one label can hide which property is missing. Publish the properties
+separately (available, fresh, reconciled, approved by its owner), and let each consumer state the
+combination it needs. A risk engine may need only fresh. A payout run needs reconciled and approved
+for its own cycle. `revoked` has to reach consumers that already read the data. A payout that
+checks status once, at scheduling time, will still pay from a period revoked an hour later, so
+check at execution time and stop exports and calls against a revoked period.
 
 ## Review checklist
 
@@ -115,15 +123,19 @@ again".
 - [ ] Alerts are routed by consumer impact; critical checks block publication
 - [ ] Datasets publish a data state separate from job status; consumers declare a minimum state
 - [ ] A fixed defect stays `recovering` until backfill and reconciliation complete
+- [ ] Money-moving consumers check reconciled and approved status at execution, and honour revocation
 
 ---
 
-*Synthesized from TechCraft's Data Architecture series, part P16
-([collection](https://www.patreon.com/collection/2451327)). From the post: job success versus data
+*Synthesized from TechCraft's Data Architecture series, parts P16 and P20
+([collection](https://www.patreon.com/collection/2451327)). From the posts: job success versus data
 correctness, the missing partition that a discovery rule never listed and that a weekend dip
 disguised, layers of observability from infrastructure up to business truth, static rules missing
 large failures, business invariants, the wrong-grain uniqueness rule that caused alert fatigue and
 was switched off before a duplicating replay, consumer-dependent quality, published data quality
 states with consumers gated on them, severity routing, and the source-versus-consumer and
-block-versus-continue trade-offs. This repository's: the settlement example, the independent
-expected set, the known-good-period test, expiring mutes, and the checklist.*
+block-versus-continue trade-offs (P16), and independent assurance properties with a revoked state
+gating financial execution (P20). This repository's: the settlement example, the independent
+expected set, the known-good-period test, expiring mutes, checking status at execution time rather
+than at scheduling, and the checklist. The post's gate formula for financial execution (P20) is in
+an image that was not read.*
