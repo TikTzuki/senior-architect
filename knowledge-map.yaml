@@ -177,6 +177,11 @@ lessons:
     group: performance
     tags: [ performance, tier-3-production-data ]
     sidebar_position: 3
+  query-observability.md:
+    title: Query Observability
+    group: performance
+    tags: [ performance, observability, tier-3-production-data ]
+    sidebar_position: 4
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

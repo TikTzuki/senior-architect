@@ -5,7 +5,8 @@ responds when idle.** Near that limit, waiting grows without bound while complet
 capacity as goodput at a given offered load, and find where it stops rising before traffic does.
 
 Part of the performance set: [performance investigation](performance-investigation.md) ·
-**capacity and saturation** (this file) · [load testing](load-testing.md). Related:
+**capacity and saturation** (this file) · [load testing](load-testing.md) ·
+[query observability](query-observability.md). Related:
 [server concurrency model](server-concurrency-model.md) for bounded queues,
 [rate limiting](rate-limiting.md#rate-limiting-is-not-load-shedding) for load shedding,
 [connection pools and latency](connection-pools-and-latency.md#bigger-pools-make-it-worse).

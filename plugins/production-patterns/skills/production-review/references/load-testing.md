@@ -5,7 +5,8 @@ baseline.** That means the same offered load, the same mix, data of the same sha
 guarantees. Score every scheduled request, not just those that were sent and succeeded.
 
 Part of the performance set: [performance investigation](performance-investigation.md) ·
-[capacity and saturation](capacity-and-saturation.md) · **load testing** (this file)
+[capacity and saturation](capacity-and-saturation.md) · **load testing** (this file) ·
+[query observability](query-observability.md)
 
 ## Contents
 
@@ -86,7 +87,7 @@ Pick the layer that matches the claim:
 
 None of them shows a business operation completing correctly, so check that separately. Take database
 statistics as the difference between snapshots at the start and end of the run, and confirm nothing
-reset them in between.
+reset them in between; see [query observability](query-observability.md).
 
 ## Faster by doing less
 
