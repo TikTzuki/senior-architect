@@ -61,11 +61,15 @@ result.
 so its latency is the worst of the sources, and its p99 is worse than any single source's p99.
 See [network-and-latency](network-and-latency.md).
 
-**4. A missing answer becomes a default.** When a source times out, many engines and connectors
-return no rows rather than an error, and a `LEFT JOIN` then yields `NULL`s that look exactly like
-"no record exists". A `COALESCE(flag, false)` or a "treat missing as zero" in the application turns
-the outage into a decision: not sanctioned, no outstanding debt, KYC fine. This is the data form of
-failing open; see [designing-for-failure](designing-for-failure.md).
+**4. A missing answer becomes a default.** A distributed SQL engine such as Trino usually fails
+the whole query when a connector errors; that is the safe case. Silent absence comes from the
+layers around it: a connector or wrapper over an HTTP API that maps a timeout or a 404 to an empty
+result, a partial-results setting, a cached view that quietly served nothing, or an application
+that fans out calls itself and merges whatever came back in time. The `LEFT JOIN` then yields
+`NULL`s that look exactly like "no record exists", and a `COALESCE(flag, false)` or a "treat missing
+as zero" turns the outage into a decision: not sanctioned, no outstanding debt, KYC fine. Test what
+each source path returns when the source is down. This is the data form of failing open; see
+[designing-for-failure](designing-for-failure.md).
 
 **5. Retries hit a source while it is recovering.** Every federated query that failed is retried by
 users and schedulers at once, the moment the source comes back. Without a breaker and a bounded
