@@ -99,7 +99,12 @@ database, which must fit under `max_connections` with headroom for admin session
   analytical query cannot starve request traffic — see
   [circuit-breakers-and-bulkheads](circuit-breakers-and-bulkheads.md).
 - **Set an acquisition timeout.** Failing fast when the pool is exhausted is better than every
-  request hanging.
+  request hanging. Raising it adds no capacity; see
+  [capacity and saturation](capacity-and-saturation.md#what-sets-the-ceiling).
+- **Budget for the worst moment.** Size for pods at the autoscaler's maximum plus deploy surge, not
+  today's count. Of 120 slots, say 40 go to jobs, other services and admin, leaving 80. Four pods at
+  16 use 64. Six pods at the autoscaler's limit need 96, and two surge pods during a deploy at that
+  scale make 128.
 
 ## Pool exhaustion is a cascade
 
@@ -119,6 +124,13 @@ Two consequences for review. First, **never hold a pooled connection across a ne
 is the same rule as [lock-contention](lock-contention.md), and pool exhaustion is how it usually
 manifests. Second, **health checks should not depend on the same pool as request traffic**, or a
 saturated pool takes down healthy instances.
+
+Tell a **leak** (a connection never returned, so the slot is gone until restart) from a **long hold**
+(returned, but kept across slow non-database work such as an HTTP call inside a transactional
+method). Leak detection only logs a stack trace when a hold passes its threshold. It does not reclaim
+the connection or cancel anything. The pool's acquire timer usually records only successful
+acquisitions, so its percentiles improve as the slowest waits turn into timeouts. Read it together
+with the timeout counter.
 
 ## Where the other 290 ms went
 
@@ -171,6 +183,8 @@ The general fix is to reduce round trips and let the database do set work:
 - [ ] A connection proxy is used where many instances or serverless functions connect
 - [ ] Background jobs and reports use a separate pool from request traffic
 - [ ] Connection acquisition has a timeout; exhaustion fails fast rather than hanging
+- [ ] The connection budget holds at autoscaler maximum plus deploy surge, jobs and admin slots
+- [ ] Acquire-time percentiles are read alongside the acquire-timeout count
 - [ ] Health checks do not consume the request pool
 - [ ] No pooled connection is held across an HTTP call, queue publish, or sleep
 - [ ] Hot endpoints assert query counts in tests
@@ -183,7 +197,10 @@ The general fix is to reduce round trips and let the database do set work:
 ---
 
 *Synthesized from TechCraft's Database Internals parts P18–P20
-([collection](https://www.patreon.com/collection/2115129)) and Backend Internals part P5. The "a database does not scale
+([collection](https://www.patreon.com/collection/2115129)), Backend Internals part P5, and
+Database Optimization part P8 ([collection](https://www.patreon.com/collection/2555584)) for the
+autoscale and deploy-surge connection budget, leak versus long hold, leak detection only logging,
+and success-only acquire timing (its code samples are images that were not read). The "a database does not scale
 with
 connections" framing, the smaller-pool-is-faster result, and "latency is the sum of every step, not
 query time" are TechCraft's; the review structure and checklist are this repository's.*

@@ -5,7 +5,9 @@ the change on the same requests, failures included.** An index that makes a quer
 can leave the endpoint exactly as slow. A fix that improves the p99 of successful requests can be
 an outage.
 
-Part of the performance set: **performance investigation** (this file). Related:
+Part of the performance set: **performance investigation** (this file) ·
+[capacity and saturation](capacity-and-saturation.md) · [load testing](load-testing.md) ·
+[query observability](query-observability.md). Related:
 [network and latency](network-and-latency.md) for fan-out and tail amplification,
 [connection pools and latency](connection-pools-and-latency.md) for what sits between a query and a
 response, [timeouts and retries](timeouts-and-retries.md) for deadlines.
@@ -105,6 +107,31 @@ not placed in `finally` blocks drop exactly the calls that threw or timed out. M
 from ids (`product_id`, `user_id`) create a time series per value and can take down the monitoring
 system you are relying on.
 
+**7. Describing the workload by request counts.** "90% reads" counts HTTP requests by verb. It says
+nothing about what each one costs, so it is a poor basis for choosing a cache or a replica. Units
+change at every layer. One order is one business operation, several HTTP attempts when retries
+happen, a dozen SQL statements, some rows, many buffer pages and some WAL. A ratio means something
+only with its unit, boundary and time window stated. Cost is skewed: an export that is 5% of calls
+can be most of the rows read, and checkout can stall on one inventory row while touching almost
+nothing. Two kinds of skew need opposite fixes:
+- **A hot tenant** scanning large ranges evicts everyone's cache and saturates read I/O. It calls
+  for quotas, isolation or moving the work elsewhere.
+- **A hot row** that every request updates serialises on its lock. No cache or replica helps; the
+  fix has to shorten or restructure the critical section without breaking correctness. See
+  [lock contention](lock-contention.md).
+
+Use the peak window, not a 24-hour average, and include the background jobs that never pass the
+gateway. Know where PostgreSQL's statistics stop:
+- `blks_hit` counts shared-buffer hits, not the OS page cache;
+- `rows` counts rows returned or affected, not rows scanned;
+- `pg_stat_statements` normalises away literal values such as tenant ids, and evicts rare
+  statements beyond `pg_stat_statements.max`, so pair it with traces; see
+  [query observability](query-observability.md).
+
+Group hot spots by bounded categories or top-K lists, never per-tenant metric labels. And remember
+the fix has a cost: a covering index for the export slows every write and adds WAL that replicas
+must replay.
+
 ## Judging the change
 
 Compare before and after on the same endpoint, traffic mix and time of day, and give one of three
@@ -128,16 +155,22 @@ verdicts:
 - [ ] Before/after includes errors, timeouts, rejections and fallbacks, not only successes
 - [ ] `EXPLAIN ANALYZE` on writes runs inside a rolled-back transaction, off peak
 - [ ] Timers sit in `finally`; metric labels never carry ids
+- [ ] Workload claims state unit, boundary and window, and split cost by operation and tenant
+- [ ] A hot row is not "fixed" with a cache or replica; a hot tenant gets isolation or quotas
 - [ ] The verdict is better, worse or inconclusive; inconclusive is not merged as a win
 
 ---
 
-*Synthesized from TechCraft's Database Optimization series, parts P1 and P2
+*Synthesized from TechCraft's Database Optimization series, parts P1, P2 and P4
 ([collection](https://www.patreon.com/collection/2555584)). From the posts: the slow endpoint
 whose time sat in a downstream call, repository time versus SQL time, reading pool gauges over time,
 idle-in-transaction and lock waits as evidence, deltas between `pg_stat_statements` snapshots and
 queryid scope, ranking by total versus per-call time by goal, timing in try-finally and avoiding id
 metric labels, `EXPLAIN ANALYZE` executing writes, counting every request rather than successes,
 GO / NO-GO / INCONCLUSIVE, critical path and slack in parallel fan-out with critical-path
-migration, and hidden sequential dependencies. This repository's: the invoice example and its
+migration, and hidden sequential dependencies (P1, P2), and the misleading read/write ratio, units
+at each measurement boundary, a small share of calls consuming most rows, hot tenant versus hot row,
+the peak window and background jobs, the blind spots of PostgreSQL statistics, bounded hot-spot
+monitoring, and the write and WAL cost of a read fix (P4). The P4 post's statistics queries and
+workload record are code blocks or images that were not read. This repository's: the invoice example and its
 numbers, the delta query, the arrival accounting formula as written here, and the checklist.*
