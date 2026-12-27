@@ -31,6 +31,7 @@ POST_ID_IN_MD = re.compile(r"/p/post/(\d{6,})/")
 SERIES_PART = re.compile(r"([A-Z][A-Za-z&\- ]*?[A-Za-z])(?:\s+|(?<=[a-z]))P(\d+)\b")
 ENCODED_WORD = re.compile(r"=\?utf-8\?Q\?(.*?)\?=(?=\s|$)", re.I)
 INTRO = re.compile(r"m[ởo] đầu\s+series\s+(.+)$", re.I)
+LEADING_PART = re.compile(r"^\W*P(\d+)\s*[—–-]")
 
 
 def normalise(text):
@@ -56,7 +57,9 @@ def series_part(title, folder):
     if hits:
         name, part = hits[-1]
         return name.strip(), int(part)
-    return folder.replace("-", " ").title(), None
+    # Newer series lead with the part only ("📊 P01 — …"); the folder names the series.
+    m = LEADING_PART.match(title)
+    return folder.replace("-", " ").title(), int(m.group(1)) if m else None
 
 
 def decode_subject(value):

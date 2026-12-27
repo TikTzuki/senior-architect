@@ -1,23 +1,25 @@
-# Site metadata for the 41 production-pattern lessons.
+# Site metadata for the 63 production-pattern lessons.
 #
 # Read by TikTzuki/scripts/sync-knowledge.sh, which INJECTS this as Docusaurus front
 # matter into its copy of each lesson at build time. The lesson files themselves stay
 # clean plain markdown with no front matter, because:
 #
-#   - production-review/SKILL.md links all 41 by RELATIVE path and the plugin resolves
+#   - production-review/SKILL.md links all 63 by RELATIVE path and the plugin resolves
 #     them through ${CLAUDE_PLUGIN_ROOT}; the files' content and location are load-bearing
 #     for anyone who installs from the marketplace.
-#   - 347 relative links run between these files, 100 of them crossing a set boundary,
+#   - 522 distinct links run between these files, 135 of them crossing a set boundary,
 #     so the "sets" are a graph, not a folder structure. They are tags, not directories.
 #
 # `group` drives the sidebar sub-grouping built in TikTzuki/tik_space/sidebars.ts, so the
-# seven sets show up as seven sidebar groups without a single file moving.
+# nine sets show up as nine sidebar groups without a single file moving.
 #
 # Tags must exist in TikTzuki/tik_space/docs/tags.yml or the site build fails.
 
 groups:
   runtime: Backend runtime
   storage: Storage & databases
+  data-architecture: Data architecture
+  performance: Performance
   transactions: Transactions & consistency
   data-modeling: Data modeling
   api-design: API design
@@ -100,6 +102,86 @@ lessons:
     group: storage
     tags: [ storage, tier-3-production-data ]
     sidebar_position: 7
+  analytics-on-production-database.md:
+    title: Analytics on the Production Database
+    group: data-architecture
+    tags: [ data-architecture, storage, tier-3-production-data ]
+    sidebar_position: 1
+  analytics-pipeline-correctness.md:
+    title: Analytics Pipeline Correctness
+    group: data-architecture
+    tags: [ data-architecture, tier-3-production-data ]
+    sidebar_position: 2
+  change-data-capture.md:
+    title: Change Data Capture
+    group: data-architecture
+    tags: [ data-architecture, storage, tier-3-production-data ]
+    sidebar_position: 3
+  raw-data-landing-zone.md:
+    title: Raw Data Landing Zone
+    group: data-architecture
+    tags: [ data-architecture, security, tier-3-production-data ]
+    sidebar_position: 4
+  tables-on-object-storage.md:
+    title: Tables on Object Storage
+    group: data-architecture
+    tags: [ data-architecture, storage, tier-3-production-data ]
+    sidebar_position: 5
+  federated-data-access.md:
+    title: Federated Data Access
+    group: data-architecture
+    tags: [ data-architecture, distributed-systems, tier-3-production-data ]
+    sidebar_position: 6
+  data-contracts.md:
+    title: Data Contracts
+    group: data-architecture
+    tags: [ data-architecture, api-design, tier-3-production-data ]
+    sidebar_position: 7
+  stream-processing.md:
+    title: Stream Processing
+    group: data-architecture
+    tags: [ data-architecture, messaging, tier-3-production-data ]
+    sidebar_position: 8
+  versioned-metrics.md:
+    title: Versioned Metrics
+    group: data-architecture
+    tags: [ data-architecture, data-modeling, tier-3-production-data ]
+    sidebar_position: 9
+  data-quality-checks.md:
+    title: Data Quality Checks
+    group: data-architecture
+    tags: [ data-architecture, observability, tier-3-production-data ]
+    sidebar_position: 10
+  deletion-across-copies.md:
+    title: Deletion Across Copies
+    group: data-architecture
+    tags: [ data-architecture, security, tier-3-production-data ]
+    sidebar_position: 11
+  ml-training-data.md:
+    title: ML Training Data
+    group: data-architecture
+    tags: [ data-architecture, data-modeling, tier-3-production-data ]
+    sidebar_position: 12
+  performance-investigation.md:
+    title: Performance Investigation
+    group: performance
+    tags: [ performance, observability, tier-3-production-data ]
+    sidebar_position: 1
+  capacity-and-saturation.md:
+    title: "Capacity & Saturation"
+    group: performance
+    tags: [ performance, tier-3-production-data ]
+    sidebar_position: 2
+  load-testing.md:
+    title: Load Testing
+    group: performance
+    tags: [ performance, tier-3-production-data ]
+    sidebar_position: 3
+  query-observability.md:
+    title: Query Observability
+    group: performance
+    tags: [ performance, observability, tier-3-production-data ]
+    sidebar_position: 4
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage

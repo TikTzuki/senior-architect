@@ -128,7 +128,8 @@ Also:
   enough to receive it before the transaction commits, too.
 - **Set `lock_timeout` and `statement_timeout`.** A bounded failure beats an unbounded stall.
   `SELECT ... FOR UPDATE NOWAIT` or `SKIP LOCKED` where the workload allows — `SKIP LOCKED` is the
-  standard way to build a queue table without workers blocking each other.
+  standard way to build a queue table without workers blocking each other. It is wrong wherever the
+  result needs every row: a total or a rebalance that skips locked rows is not faster, it is incorrect.
 - **Batch bulk updates.** One transaction updating a million rows holds a million locks and blocks
   everything. Chunk it, committing between batches.
 - **Do not hold a transaction across a user interaction.** Ever.
@@ -163,7 +164,7 @@ SELECT pid,
        left(query, 80)
 FROM pg_stat_activity
 WHERE state <> 'idle'
-ORDER BY xact_age DESC NULLS LAST;
+ORDER BY txn_age DESC NULLS LAST;
 
 -- The blocking chain
 SELECT pid, pg_blocking_pids(pid), left(query, 60)
@@ -176,7 +177,14 @@ WHERE cardinality(pg_blocking_pids(pid)) > 0;
 deadlock with both transactions' lock sets, which is usually enough to spot the ordering.
 
 **Alert on transaction age**, not just query duration. The longest-running transaction is a
-leading indicator for both contention and bloat, and it is one cheap query.
+leading indicator for both contention and bloat, and it is one cheap query. A backfill that computes
+between statements while holding locks looks harmless by query age.
+
+`EXPLAIN ANALYZE` on a blocked statement reports a time that already includes the lock wait. On
+`FOR UPDATE`, `UPDATE` or `DELETE` it also takes the real locks, so don't run it on a hot table
+mid-incident. Sample `pg_blocking_pids()` at intervals: each call briefly takes exclusive access to
+the lock manager. A statement that waits seconds to do 40 ms of work needs its blocker fixed, not an
+index; see [query observability](query-observability.md).
 
 ## Review checklist
 
@@ -188,13 +196,17 @@ leading indicator for both contention and bloat, and it is one cheap query.
 - [ ] Queue publishes happen after commit, or via an outbox
 - [ ] Transactions are opened as late and closed as early as possible
 - [ ] Every path — including exceptions — commits or rolls back before returning the connection
-- [ ] Worker/queue tables use `FOR UPDATE SKIP LOCKED` rather than blocking
+- [ ] Worker/queue tables use `FOR UPDATE SKIP LOCKED`; reads that need every row never skip
 - [ ] Long-running transaction age is monitored and alerted on
 
 ---
 
 *Originally written from established practice, then reconciled against TechCraft's Database
 Internals series, parts P6, P9 and P17
-([collection](https://www.patreon.com/collection/2115129)). The "deadlock is the price of
-concurrency, not a bug" framing comes from that series; MVCC bloat and vacuum are expanded in
+([collection](https://www.patreon.com/collection/2115129)), and against the Database Optimization
+series, part P7 ([collection](https://www.patreon.com/collection/2555584)): lock wait versus work,
+transaction age versus query age for a backfill, `EXPLAIN ANALYZE` including lock wait and taking
+real locks, the cost of polling `pg_blocking_pids()`, and `SKIP LOCKED` being wrong when every row
+counts. That post's SQL and plans are code blocks or images that were not read. The "deadlock is the price of
+concurrency, not a bug" framing comes from Database Internals; MVCC bloat and vacuum are expanded in
 [storage-engines](storage-engines.md). The diagnostics and checklist are this repository's.*
