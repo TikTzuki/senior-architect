@@ -8,7 +8,8 @@ replication factor of 1 that costs three times as much.
 Part of the storage set: [storage engines](storage-engines.md) ·
 [indexes & query plans](indexes-and-query-plans.md) · [replication & sharding](replication-and-sharding.md) ·
 **replica placement & quorums** (this file) · [session consistency](session-consistency.md) ·
-[connection pools & latency](connection-pools-and-latency.md)
+[connection pools](connection-pools-and-latency.md) ·
+[query round trips](query-round-trips.md)
 
 ## Contents
 

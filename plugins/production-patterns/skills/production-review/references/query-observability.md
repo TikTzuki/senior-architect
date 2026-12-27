@@ -8,7 +8,7 @@ behind it.
 Part of the performance set: [performance investigation](performance-investigation.md) ·
 [capacity and saturation](capacity-and-saturation.md) · [load testing](load-testing.md) ·
 **query observability** (this file). Related: [lock contention](lock-contention.md#diagnosing),
-[connection pools and latency](connection-pools-and-latency.md).
+[connection pools](connection-pools-and-latency.md).
 
 ## Contents
 

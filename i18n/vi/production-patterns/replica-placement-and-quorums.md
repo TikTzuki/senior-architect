@@ -1,5 +1,5 @@
 ---
-source_sha256: 8f0827060418b232be5f39cf6533087c16a8b3cc5690b3c6dfd0f9dc6ac8df1c
+source_sha256: a9a9bd8a3d5766c22d993146cc18766600e3e5cf86f954c4cd5def451e041ce3
 ---
 
 # Bố trí replica & Quorum
@@ -12,7 +12,8 @@ chi phí gấp ba.
 Thuộc nhóm storage: [storage engine](storage-engines.md) ·
 [index & query plan](indexes-and-query-plans.md) · [replication & sharding](replication-and-sharding.md) ·
 **bố trí replica & quorum** (trang này) · [session consistency](session-consistency.md) ·
-[connection pool & độ trễ](connection-pools-and-latency.md)
+[connection pool](connection-pools-and-latency.md) ·
+[round trip của query](query-round-trips.md)
 
 ## Mục lục
 

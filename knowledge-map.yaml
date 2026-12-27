@@ -83,30 +83,35 @@ lessons:
     tags: [ storage, distributed-systems, tier-2-distributed ]
     sidebar_position: 3
   connection-pools-and-latency.md:
-    title: "Connection Pools & Latency"
+    title: Connection Pools
     group: storage
     tags: [ storage, tier-1-foundations ]
     sidebar_position: 4
+  query-round-trips.md:
+    title: Query Round Trips
+    group: storage
+    tags: [ storage, tier-1-foundations ]
+    sidebar_position: 5
   lock-contention.md:
     title: "Locks & Long Transactions"
     group: storage
     tags: [ storage, tier-1-foundations ]
-    sidebar_position: 5
+    sidebar_position: 6
   deadlocks.md:
     title: Deadlocks
     group: storage
     tags: [ storage, tier-1-foundations ]
-    sidebar_position: 6
+    sidebar_position: 7
   indexes-and-query-plans.md:
     title: "Indexes & Query Plans"
     group: storage
     tags: [ storage, tier-1-foundations ]
-    sidebar_position: 7
+    sidebar_position: 8
   schema-migrations.md:
     title: Schema Migrations Under Load
     group: storage
     tags: [ storage, tier-3-production-data ]
-    sidebar_position: 8
+    sidebar_position: 9
   analytics-on-production-database.md:
     title: Analytics on the Production Database
     group: data-architecture
@@ -196,7 +201,7 @@ lessons:
     title: "Replica Placement & Quorums"
     group: storage
     tags: [ storage, distributed-systems, tier-2-distributed ]
-    sidebar_position: 9
+    sidebar_position: 10
   transaction-isolation.md:
     title: Transaction Isolation
     group: transactions

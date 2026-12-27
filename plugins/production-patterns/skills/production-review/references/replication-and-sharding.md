@@ -6,7 +6,8 @@ data layer.
 
 Part of the storage set: [storage engines](storage-engines.md) ·
 [indexes & query plans](indexes-and-query-plans.md) · **replication & sharding** (this file) · [replica placement & quorums](replica-placement-and-quorums.md) ·
-[session consistency](session-consistency.md) · [connection pools & latency](connection-pools-and-latency.md)
+[session consistency](session-consistency.md) · [connection pools](connection-pools-and-latency.md) ·
+[query round trips](query-round-trips.md)
 
 ## Contents
 

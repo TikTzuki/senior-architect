@@ -1,5 +1,5 @@
 ---
-source_sha256: 63adba2b3f9dbdadbbd5b8b5839926305c891808c95d49aa2b27172d6c598d19
+source_sha256: b17d972bc32a79e5f519eee8017d7f5d1380f56e46bad9d65c4424e894208ec8
 ---
 
 # Replication & sharding
@@ -10,7 +10,8 @@ liệu.
 
 Thuộc nhóm storage: [storage engine](storage-engines.md) ·
 [index & query plan](indexes-and-query-plans.md) · **replication & sharding** (trang này) · [bố trí replica & quorum](replica-placement-and-quorums.md) ·
-[session consistency](session-consistency.md) · [connection pool & độ trễ](connection-pools-and-latency.md)
+[session consistency](session-consistency.md) · [connection pool](connection-pools-and-latency.md) ·
+[round trip của query](query-round-trips.md)
 
 ## Mục lục
 
