@@ -1,10 +1,10 @@
-# Site metadata for the 57 production-pattern lessons.
+# Site metadata for the 59 production-pattern lessons.
 #
 # Read by TikTzuki/scripts/sync-knowledge.sh, which INJECTS this as Docusaurus front
 # matter into its copy of each lesson at build time. The lesson files themselves stay
 # clean plain markdown with no front matter, because:
 #
-#   - production-review/SKILL.md links all 57 by RELATIVE path and the plugin resolves
+#   - production-review/SKILL.md links all 59 by RELATIVE path and the plugin resolves
 #     them through ${CLAUDE_PLUGIN_ROOT}; the files' content and location are load-bearing
 #     for anyone who installs from the marketplace.
 #   - 347 relative links run between these files, 100 of them crossing a set boundary,
