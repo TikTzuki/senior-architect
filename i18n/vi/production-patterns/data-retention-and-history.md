@@ -28,11 +28,11 @@ Thuộc nhóm data modeling: **lưu giữ & lịch sử** (trang này) ·
 ## Anti-pattern
 
 ```sql
--- Thứ Hai: script dọn dẹp "làm gọn" dữ liệu.
+-- Monday: the cleanup script "tidies up".
 DELETE FROM credit_limits WHERE customer_id = :id AND active = false;
 
--- Thứ Ba: bộ phận compliance hỏi vì sao hạn mức của khách này đi từ 10M → 50M → biến mất.
--- Không có câu trả lời. Không có dòng nào. Không có bằng chứng rằng từng có một dòng.
+-- Tuesday: compliance asks why this customer's limit went 10M → 50M → gone.
+-- There is no answer. There is no row. There is no record that a row existed.
 ```
 
 Phiên bản trông "nhẹ tay" hơn cũng mang đúng khuyết tật đó:
@@ -122,9 +122,9 @@ Một **bảng history** lưu toàn bộ dòng sau mỗi lần thay đổi:
 CREATE TABLE contracts_history (
   history_id    bigserial PRIMARY KEY,
   contract_id   bigint NOT NULL,
-  -- ... mọi cột nghiệp vụ, đúng như giá trị lúc đó ...
+  -- ... every business column, as it was ...
   valid_from    timestamptz NOT NULL,
-  valid_to      timestamptz,          -- NULL = phiên bản hiện tại
+  valid_to      timestamptz,          -- NULL = current version
   changed_by    text NOT NULL
 );
 ```

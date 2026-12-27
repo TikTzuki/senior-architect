@@ -30,15 +30,15 @@ Thuộc nhóm backend runtime: **mô hình concurrency** (trang này) · [bộ n
 ## Anti-pattern
 
 ```java
-// "Latency cao, nên ta cần thêm worker."
+// "Latency is high, so we need more workers."
 server.setMaxThreads(2000);
 ```
 
 ```javascript
-// Node: một lời gọi nặng CPU nằm trên đường xử lý request.
+// Node: one CPU-heavy call on the request path.
 app.get('/report', (req, res) => {
-  const rows = db.querySync(...);              // lời gọi blocking trong event loop
-  res.json(rows.map(heavyTransform));          // và còn thêm việc tốn CPU
+  const rows = db.querySync(...);              // blocking call in an event loop
+  res.json(rows.map(heavyTransform));          // and CPU work on top
 });
 ```
 
@@ -129,8 +129,8 @@ Cái giá phải trả: **bạn tuyệt đối không được chặn loop.**
 Đây là kiểu lỗi đặc trưng, và nó gây hại nặng hơn nhiều so với một thread bị chặn:
 
 ```javascript
-// Một request; mọi request đồng thời đều phải trả giá.
-const hash = crypto.pbkdf2Sync(password, salt, 600000, 64, 'sha512');  // ~800 ms CPU
+// One request; every concurrent request pays.
+const hash = crypto.pbkdf2Sync(password, salt, 600000, 64, 'sha512');  // ~800 ms of CPU
 ```
 
 Với mô hình thread-per-request, một request chậm chiếm một thread. Với event loop, **một callback

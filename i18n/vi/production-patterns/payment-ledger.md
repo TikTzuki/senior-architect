@@ -28,7 +28,7 @@ Thuộc nhóm thanh toán: [trạng thái & idempotency](payment-state-and-idemp
 ## Anti-pattern
 
 ```sql
--- Toàn bộ hồ sơ tài chính của một khoản thanh toán 100,000đ.
+-- The entire financial record of a 100,000đ payment.
 UPDATE orders
 SET status = 'paid'
 WHERE id = :order_id;
@@ -80,7 +80,7 @@ có** (credit) — ghi cùng lúc. Với một khoản thanh toán 100.000đ:
 Bất biến giúp sổ cái tự kiểm tra chính nó:
 
 ```
-sum(debits) = sum(credits)        -- tương đương: tổng các bút toán bằng không
+sum(debits) = sum(credits)        -- equivalently, the entries sum to zero
 ```
 
 **Nếu không cân, hãy từ chối giao dịch.** Đây là cơ chế khiến phần mềm không thể tự tạo ra hay làm

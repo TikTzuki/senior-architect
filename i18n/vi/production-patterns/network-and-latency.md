@@ -30,10 +30,10 @@ Thuộc nhóm hệ phân tán: **mạng & độ trễ** (trang này) ·
 
 ```python
 def checkout(cart_id):
-    cart    = cart_service.get(cart_id)          # trông như một lời gọi hàm
-    price   = pricing_service.quote(cart)        # thực ra là một round trip qua mạng
-    order   = order_service.create(cart, price)  # có thể lỗi, hoặc treo
-    payment = payment_service.charge(order)      # không lời gọi nào có timeout
+    cart    = cart_service.get(cart_id)          # each looks like a function call
+    price   = pricing_service.quote(cart)        # each is a network round trip
+    order   = order_service.create(cart, price)  # each can fail, or hang
+    payment = payment_service.charge(order)      # none has a timeout
     return payment
 ```
 

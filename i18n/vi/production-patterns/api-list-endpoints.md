@@ -33,9 +33,9 @@ def list_orders(sort_by: str = "created_at", order: str = "desc",
                 limit: int = None, **filters):
     q = f"SELECT * FROM orders WHERE 1=1"
     for k, v in filters.items():
-        q += f" AND {k} = '{v}'"                    # cột tùy ý
-    q += f" ORDER BY {sort_by} {order}"             # sắp xếp tùy ý
-    if limit: q += f" LIMIT {limit}"                # limit không bắt buộc
+        q += f" AND {k} = '{v}'"                    # arbitrary columns
+    q += f" ORDER BY {sort_by} {order}"             # arbitrary sort
+    if limit: q += f" LIMIT {limit}"                # optional limit
     return db.query(q)
 ```
 
@@ -110,7 +110,7 @@ Phân trang theo *chỗ bạn đã đi tới*, không theo số dòng bạn đã
 
 ```sql
 SELECT * FROM orders
-WHERE (created_at, id) < (:last_created_at, :last_id)   -- so sánh chặt, có tiebreaker
+WHERE (created_at, id) < (:last_created_at, :last_id)   -- strict, tie-broken
 ORDER BY created_at DESC, id DESC
 LIMIT 20;
 ```
@@ -141,7 +141,7 @@ index phù hợp, database sắp xếp trong bộ nhớ cho tới khi vượt qu
 Vậy nên: **lập allowlist các field được sắp xếp, và đánh index cho từng field.**
 
 ```python
-SORTABLE = {"created_at", "updated_at", "total"}     # mỗi field đều có index
+SORTABLE = {"created_at", "updated_at", "total"}     # each indexed
 if sort_by not in SORTABLE:
     raise BadRequest(f"sort_by must be one of {sorted(SORTABLE)}")
 ```

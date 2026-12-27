@@ -90,7 +90,7 @@ def get_product(pid):
     if cached:
         return json.loads(cached)
 
-    # Chỉ một bên thắng được dựng lại. SET NX là atomic.
+    # Only one winner rebuilds. SET NX is atomic.
     if redis.set(f"lock:{key}", "1", nx=True, ex=10):
         try:
             product = db.query_expensive_product(pid)
@@ -99,11 +99,11 @@ def get_product(pid):
         finally:
             redis.delete(f"lock:{key}")
     else:
-        time.sleep(0.05)              # chờ một chút, rồi đọc lại
+        time.sleep(0.05)              # brief wait, then re-read
         cached = redis.get(key)
         if cached:
             return json.loads(cached)
-        return db.query_expensive_product(pid)   # phương án cuối cùng
+        return db.query_expensive_product(pid)   # last resort
 ```
 
 Lock **bắt buộc** phải có TTL, nếu không một bên giữ lock bị crash sẽ chặn key đó mãi mãi — cùng mối
@@ -114,11 +114,11 @@ atomic duy nhất.
 *bên trong* giá trị và giữ TTL vật lý dài hơn:
 
 ```python
-entry = redis.get(key)          # TTL vật lý 3600s
+entry = redis.get(key)          # physical TTL 3600s
 if entry:
     if entry["fresh_until"] < now():
-        trigger_async_refresh(key)     # một lần refresh, chạy nền
-    return entry["value"]              # trả ngay, hơi cũ một chút
+        trigger_async_refresh(key)     # one refresh, in the background
+    return entry["value"]              # serve immediately, slightly stale
 ```
 
 Không request nào phải chờ dựng lại. Việc dựng lại diễn ra ngoài đường xử lý request, và một lần dựng

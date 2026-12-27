@@ -32,12 +32,12 @@ Thuộc nhóm hệ phân tán: [mạng & độ trễ](network-and-latency.md) ·
 ## Anti-pattern
 
 ```python
-# "Instance nào chiếm được cờ trước thì là leader."
+# "Whichever instance grabs the flag first is the leader."
 if redis.set("leader", instance_id, nx=True, ex=30):
     is_leader = True
-    start_scheduled_jobs()          # chỉ leader mới được chạy các job này
+    start_scheduled_jobs()          # only the leader should run these
 
-# Một thread nền làm mới key mỗi 10s để giữ vai trò leader.
+# A background thread refreshes the key every 10s to stay leader.
 ```
 
 Có ba lỗi nằm trong đoạn này:

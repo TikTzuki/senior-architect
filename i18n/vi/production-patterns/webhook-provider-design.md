@@ -29,7 +29,7 @@ Thuộc nhóm thiết kế API: [hợp đồng & versioning](api-contracts.md) �
 
 ```python
 def on_payment_succeeded(payment):
-    requests.post(customer.webhook_url,  # nằm trong transaction
+    requests.post(customer.webhook_url,  # inside the transaction
                   json={"event": "payment.succeeded",
                         "payment_id": payment.id},
                   timeout=30)  # blocking, 30s

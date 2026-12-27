@@ -29,9 +29,9 @@ Thuộc nhóm thanh toán: **trạng thái & idempotency** (trang này) ·
 ## Anti-pattern
 
 ```python
-# Hai lỗi riêng biệt trong bốn dòng.
+# Two separate defects in four lines.
 def pay(order_id, amount):
-    charge = provider.charge(amount)          # không có idempotency key
+    charge = provider.charge(amount)          # no idempotency key
     if charge.status == "success":
         db.execute("UPDATE orders SET paid = true WHERE id = ?", order_id)
 ```
@@ -76,7 +76,7 @@ mọi lời gọi tới provider. Bạn không thể biến một lời gọi th
 
 ```sql
 UPDATE payments SET status = 'succeeded'
-WHERE id = :id AND status = 'pending';    -- sau đó kiểm tra số dòng bị ảnh hưởng
+WHERE id = :id AND status = 'pending';    -- then check affected rows
 ```
 
 - Hợp lệ: `created→pending`, `pending→succeeded`, `pending→failed`, `succeeded→refunded`

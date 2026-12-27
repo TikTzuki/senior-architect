@@ -28,8 +28,8 @@ Thuộc nhóm thanh toán: [trạng thái & idempotency](payment-state-and-idemp
 
 ```python
 if payment.status == "succeeded":
-    merchant.available_balance += payment.amount     # số tiền bạn chưa hề có
-    payout_service.transfer(merchant, payment.amount)  # và giờ bạn đã chuyển nó đi
+    merchant.available_balance += payment.amount     # money you do not have yet
+    payout_service.transfer(merchant, payment.amount)  # and now you have sent it
 ```
 
 Thẻ đã được authorize. Tiền vẫn đang nằm ở acquirer và sẽ về tài khoản ngân hàng của bạn sau một đến

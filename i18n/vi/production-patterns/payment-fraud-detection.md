@@ -30,8 +30,8 @@ Thuộc nhóm thanh toán: [trạng thái & idempotency](payment-state-and-idemp
 
 ```python
 if amount > 10_000_000:
-    block()  # một rule hard-code, và là rule duy nhất
-charge(amount)  # còn lại thì đi thẳng tới bước chuyển tiền
+    block()  # a hard-coded rule, and the only one
+charge(amount)  # otherwise straight through to money movement
 ```
 
 Một tài khoản vừa tạo năm phút trước, một chiếc thẻ hoàn toàn mới, vài đơn hàng giá trị cao trong

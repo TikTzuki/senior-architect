@@ -28,9 +28,9 @@ Thuộc nhóm thanh toán: [trạng thái & idempotency](payment-state-and-idemp
 ## Anti-pattern
 
 ```python
-charge = payment_service.charge(order.total)  # tiền đã đi — không đảo ngược được
+charge = payment_service.charge(order.total)  # money moves — irreversible
 if charge.succeeded:
-    order_service.mark_paid(order.id)  # ← bất cứ sự cố nào ở đây cũng làm đứt liên kết
+    order_service.mark_paid(order.id)  # ← anything here loses the link
 ```
 
 Khoảng hở giữa hai dòng đó chính là nơi tiền "biến mất". Nếu `mark_paid` bị timeout, ném exception,
@@ -115,7 +115,7 @@ UPDATE orders
 SET status = 'paid'
 WHERE id = :order_id
   AND status = 'payment_pending';
--- không dòng nào bị ảnh hưởng: đã thanh toán rồi. Không phải lỗi — không làm gì cả.
+-- zero rows affected: already paid. Not an error — do nothing.
 ```
 
 Đặt điều kiện trên trạng thái hiện tại mong đợi và kiểm tra số dòng bị ảnh hưởng. Phiên bản nguy hiểm

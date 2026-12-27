@@ -34,8 +34,8 @@ Một lần dọn dẹp được merge vào thứ Ba:
 ```diff
  class FundPurchased(Event):
 -    amount: Decimal
-+    investment_amount: Decimal   # tên rõ nghĩa hơn, product yêu cầu
-+    currency: str = "VND"        # sắp mở thị trường mới
++    investment_amount: Decimal   # clearer name, product asked for it
++    currency: str = "VND"        # new markets coming
 ```
 
 Event mới được ghi với hình dạng mới; projector đang chạy đọc được chúng; mọi test đều pass, vì mọi

@@ -30,10 +30,10 @@ Thuộc nhóm data modeling: [lưu giữ & lịch sử](data-retention-and-histo
 ```sql
 CREATE TABLE interest_rates (
   product_id  bigint PRIMARY KEY,
-  rate        numeric NOT NULL       -- lãi suất hiện tại. Chỉ lãi suất hiện tại.
+  rate        numeric NOT NULL       -- the current rate. Only the current rate.
 );
 
-UPDATE interest_rates SET rate = 8.5 WHERE product_id = :id;   -- lãi suất cũ đã mất
+UPDATE interest_rates SET rate = 8.5 WHERE product_id = :id;   -- the old rate is gone
 ```
 
 Rồi bộ phận pháp chế hỏi: *"Khoản vay này được duyệt hồi tháng Ba thì đã áp lãi suất nào?"* Bảng
@@ -62,7 +62,7 @@ CREATE TABLE interest_rates (
   product_id   bigint NOT NULL,
   rate         numeric NOT NULL,
   valid_from   date NOT NULL,
-  valid_to     date,                     -- NULL = vẫn còn hiệu lực
+  valid_to     date,                     -- NULL = still in force
   PRIMARY KEY (product_id, valid_from)
 );
 ```
@@ -123,10 +123,10 @@ Giữ cả hai:
 CREATE TABLE customer_facts (
   customer_id     bigint NOT NULL,
   date_of_birth   date NOT NULL,
-  valid_from      date NOT NULL,          -- hiệu lực trong thế giới thực
+  valid_from      date NOT NULL,          -- real-world validity
   valid_to        date,
-  recorded_at     timestamptz NOT NULL,   -- khi chúng ta biết được
-  superseded_at   timestamptz,            -- khi niềm tin này bị thay thế
+  recorded_at     timestamptz NOT NULL,   -- when we learned it
+  superseded_at   timestamptz,            -- when this belief was replaced
   PRIMARY KEY (customer_id, valid_from, recorded_at)
 );
 ```
@@ -134,10 +134,10 @@ CREATE TABLE customer_facts (
 Hai câu hỏi tách biệt, cả hai đều trả lời được:
 
 ```sql
--- Theo hiểu biết tốt nhất hiện nay, điều gì đang đúng?
+-- What is true now, as best we know?
 WHERE valid_to IS NULL AND superseded_at IS NULL
 
--- Vào tháng Ba, chúng ta tin gì về trạng thái thế giới trong tháng Ba?
+-- What did we believe in March about the state of the world in March?
 WHERE valid_from <= '2026-03-15' AND (valid_to IS NULL OR valid_to > '2026-03-15')
   AND recorded_at <= '2026-03-31' AND (superseded_at IS NULL OR superseded_at > '2026-03-31')
 ```

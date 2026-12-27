@@ -42,10 +42,10 @@ Anti-pattern ngược lại cũng phổ biến không kém, ở những team v�
 sourcing:
 
 ```python
-# Mỗi lần đọc đều dựng lại từ thuở ban đầu.
+# Every read rebuilds from the beginning of time.
 def get_balance(account_id):
-    events = event_store.load_all(account_id)      # 400.000 event sau hai năm
-    return reduce(apply_event, events, Account())  # 3 giây, cho mỗi request
+    events = event_store.load_all(account_id)      # 400,000 events after two years
+    return reduce(apply_event, events, Account())  # 3 seconds, every request
 ```
 
 Đúng, audit được, và không dùng nổi. Đây chính là failure mode khiến các team bỏ event sourcing và

@@ -32,7 +32,7 @@ def generate_statement(req):
     rows = db.query_five_years_of_transactions(req.customer_id)  # 90s
     xlsx = build_excel(rows)  # 40s
     url = s3.upload(xlsx)  # 25s
-    return {"download_url": url}  # ~155s sau
+    return {"download_url": url}  # ~155s later
 ```
 
 Load balancer cắt kết nối ở giây thứ 60. Client nhận 504 và retry — khởi động một job 155 giây thứ
@@ -72,7 +72,7 @@ Hãy cho công việc một danh tính, đúng như trong
 
 ```http
 POST /reports
-Idempotency-Key: 8f2c...          ← để retry không khởi động job thứ hai
+Idempotency-Key: 8f2c...          ← so a retry does not start a second job
 
 202 Accepted
 Location: /operations/op_7c1a

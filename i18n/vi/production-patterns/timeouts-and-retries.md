@@ -31,12 +31,12 @@ Thuộc nhóm hệ phân tán: [mạng & độ trễ](network-and-latency.md) ·
 ## Anti-pattern
 
 ```python
-# "Nếu gọi ngân hàng lỗi hoặc timeout, thử lại ngay, tối đa 3 lần."
+# "If the bank call fails or times out, try again immediately, up to 3 times."
 for attempt in range(3):
     try:
-        return bank_api.charge(amount)     # không timeout, không idempotency key
+        return bank_api.charge(amount)     # no timeout, no idempotency key
     except (Timeout, ConnectionError):
-        continue                            # không backoff, không jitter
+        continue                            # no backoff, no jitter
 raise PaymentFailed()
 ```
 

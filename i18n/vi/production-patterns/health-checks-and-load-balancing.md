@@ -31,7 +31,7 @@ Thuộc nhóm backend runtime: [mô hình concurrency](server-concurrency-model.
 ```python
 @app.get("/health")
 def health():
-    return {"status": "ok"}        # trả 200 miễn là process còn tồn tại
+    return {"status": "ok"}        # returns 200 as long as the process exists
 ```
 
 Process vẫn sống. Connection pool tới database đã cạn, dependency phía downstream đang timeout, và nó
@@ -45,7 +45,7 @@ Sai lầm theo chiều ngược lại:
 
 ```yaml
 livenessProbe:
-  httpGet: { path: /health }     # và /health có kiểm tra database
+  httpGet: { path: /health }     # and /health checks the database
 ```
 
 Giờ thì một lần database chập chờn ngắn ngủi làm liveness probe thất bại trên **mọi** pod cùng lúc,

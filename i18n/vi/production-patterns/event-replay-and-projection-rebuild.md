@@ -34,9 +34,9 @@ class RenewalProjector:
     def on_subscription_renewed(self, e):
         db.upsert("subscriptions", e.sub_id, status="ACTIVE", renewed_at=datetime.now())
         email.send(e.customer, "Your subscription was renewed")     # side effect
-        if fx.rate("EUR", "USD") > 1.1: ...                          # tra cứu trực tiếp
+        if fx.rate("EUR", "USD") > 1.1: ...                          # live lookup
 
-# runbook khi projection có bug: sửa code, rồi
+# runbook for a projection bug: fix the code, then
 #   TRUNCATE subscriptions; reset checkpoint to 0; restart projector
 ```
 

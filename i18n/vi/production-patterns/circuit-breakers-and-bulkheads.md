@@ -30,13 +30,13 @@ Thuộc nhóm hệ phân tán: [mạng & độ trễ](network-and-latency.md) ·
 ## Anti-pattern
 
 ```python
-# Một pool dùng chung, không có breaker. Endpoint nào cũng phụ thuộc vào sức khỏe của mọi dependency.
+# One shared pool, no breaker. Every endpoint depends on every dependency's health.
 executor = ThreadPoolExecutor(max_workers=100)
 
 def product_page(pid):
     product  = executor.submit(catalog.get, pid).result()
-    reviews  = executor.submit(review_service.get, pid).result()   # service này đang hấp hối
-    recs     = executor.submit(recommender.get, pid).result()      # có thì tốt, không có cũng được
+    reviews  = executor.submit(review_service.get, pid).result()   # this one is dying
+    recs     = executor.submit(recommender.get, pid).result()      # nice-to-have
     return render(product, reviews, recs)
 ```
 
@@ -145,10 +145,10 @@ Lỗi mà bulkhead ngăn chặn là **tranh cướp tài nguyên** — một dep
 chung. Cách sửa là thôi dùng chung:
 
 ```python
-# Công suất riêng, có giới hạn, cho từng dependency.
+# Separate, bounded capacity per dependency.
 catalog_pool  = ThreadPoolExecutor(max_workers=40)
-review_pool   = ThreadPoolExecutor(max_workers=10)   # có cạn thì cạn một mình
-recommend_pool= ThreadPoolExecutor(max_workers=5)    # ít quan trọng nhất, ít công suất nhất
+review_pool   = ThreadPoolExecutor(max_workers=10)   # can starve alone
+recommend_pool= ThreadPoolExecutor(max_workers=5)    # least important, least capacity
 ```
 
 Giờ review service muốn chậm bao nhiêu cũng được; nó dùng hết 10 worker rồi dừng. Checkout vẫn giữ

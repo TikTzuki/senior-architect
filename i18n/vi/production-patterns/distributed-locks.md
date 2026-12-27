@@ -30,7 +30,7 @@ Thuộc nhóm backend runtime: [mô hình concurrency](server-concurrency-model.
 ## Anti-pattern
 
 ```java
-// Chạy hoàn hảo trên một instance. Không bảo vệ được gì trên hai mươi instance.
+// Works perfectly on one instance. Protects nothing on twenty.
 public synchronized void reserveLastUnit(String sku) {
     int stock = inventory.get(sku);
     if (stock > 0) inventory.set(sku, stock - 1);
@@ -45,9 +45,9 @@ thực ra không — tổ hợp nguy hiểm nhất, và đây cũng chính là k
 Phiên bản phân tán ngây thơ thì gặp vấn đề ngược lại:
 
 ```python
-if redis.setnx("lock:order", "1"):     # không có TTL
+if redis.setnx("lock:order", "1"):     # no TTL
     process_order()
-    redis.delete("lock:order")         # không bao giờ chạy nếu process chết
+    redis.delete("lock:order")         # never runs if the process dies
 ```
 
 Pod bị OOM-kill giữa lúc đang xử lý và key đó giờ bị giữ vĩnh viễn. Mọi request sau này đều bị chặn
@@ -82,11 +82,11 @@ không thể nhả thứ nó đang giữ, nên **mọi distributed lock phải l
 
 ```python
 token = str(uuid.uuid4())
-if redis.set("lock:order:42", token, nx=True, ex=30):    # lấy lock + hết hạn, atomic
+if redis.set("lock:order:42", token, nx=True, ex=30):    # atomic acquire + expiry
     try:
         process_order()
     finally:
-        # Chỉ nhả nếu ta vẫn còn sở hữu — so sánh-rồi-xoá, một cách atomic.
+        # Release only if we still own it — compare-and-delete, atomically.
         redis.eval("""
           if redis.call('GET', KEYS[1]) == ARGV[1] then
             return redis.call('DEL', KEYS[1])
