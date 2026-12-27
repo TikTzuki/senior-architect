@@ -171,7 +171,7 @@ Templates are just directories of real project files — no config format, no te
 ## The production-patterns knowledge base
 
 `production-patterns` is not only a review skill — it carries the largest body of writing in this
-repo. `plugins/production-patterns/skills/production-review/references/` holds **59 lessons** on
+repo. `plugins/production-patterns/skills/production-review/references/` holds **60 lessons** on
 production failure modes, each one distilled from a studied source series and tracked in
 [ROADMAP.md](ROADMAP.md).
 
@@ -181,7 +181,7 @@ marketplace. They are **also** published as readable documentation at
 [tiktuzki.com/docs/production-patterns](https://www.tiktuzki.com/docs/production-patterns), copied
 in at build time by the `TikTzuki` repo. Edit them here; the site follows.
 
-Site metadata for all 59 — title, which of the eight sets it belongs to, and its tags —
+Site metadata for all 60 — title, which of the nine sets it belongs to, and its tags —
 lives in [`knowledge-map.yaml`](knowledge-map.yaml) at the repo root, **not** in the lesson
 files. The site's sync injects it into its own copy, so these stay plain markdown: 347
 relative links run between them and the plugin resolves them through
@@ -203,7 +203,7 @@ writing derived from it; the sources are not published, mirrored, or committed.
 The `system-design` skill is the forward direction: requirements → design. Its references
 compress [donnemartin/system-design-primer](https://github.com/donnemartin/system-design-primer)
 (CC BY 4.0) — method, estimation numbers, building-block trade-offs, eight case studies — and
-link into the 59 lessons for each block's failure modes. They are plugin-local and not in
+link into the 60 lessons for each block's failure modes. They are plugin-local and not in
 `knowledge-map.yaml`; they are not failure-mode lessons and do not meet `lesson-add`'s bar.
 
 ## Repository Structure
@@ -222,7 +222,7 @@ senior-architect/
 │   ├── skill-creator/
 │   └── production-patterns/
 │       ├── skills/production-review/
-│       │   └── references/  # 59 lessons — source of truth, mirrored to the site
+│       │   └── references/  # 60 lessons — source of truth, mirrored to the site
 │       ├── skills/deploy-checklist/
 │       │   └── references/  # pre-deploy checklist — plugin-local, NOT mirrored
 │       ├── skills/system-design/
@@ -238,7 +238,7 @@ senior-architect/
 │   ├── nextjs/
 │   ├── rust-1.9/
 │   └── java-25/
-├── knowledge-map.yaml       # site metadata for the 59 lessons (titles, sets, tags)
+├── knowledge-map.yaml       # site metadata for the 60 lessons (titles, sets, tags)
 ├── dev-insider-docs/        # GITIGNORED source material — subscriber content
 └── .github/workflows/       # cross-platform release CI
 ```
