@@ -116,6 +116,11 @@ lessons:
     group: data-architecture
     tags: [ data-architecture, storage, tier-3-production-data ]
     sidebar_position: 3
+  raw-data-landing-zone.md:
+    title: Raw Data Landing Zone
+    group: data-architecture
+    tags: [ data-architecture, security, tier-3-production-data ]
+    sidebar_position: 4
   replica-placement-and-quorums.md:
     title: "Replica Placement & Quorums"
     group: storage
